@@ -1,0 +1,2132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" type="image/png" href="assets/icon-192.png" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="manifest" href="assets/manifest.webmanifest" />
+<meta name="application-name" content="Reserva mesas y comidas para llevar" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Reserva mesas y comidas para llevar" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="theme-color" content="#075e54" />
+<title>Reserva mesas y comidas para llevar</title>
+<meta name="description" content="Mesas Libres Hoy: bares y restaurantes de la provincia de Almería con mesas libres toda la semana y comida para llevar. Reserva con tu nombre y tu teléfono, sin registrarte." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#ffffff; --soft:#e8f3f1; --ink:#0a2422; --muted:#33514d;
+    --teal:#075e54; --teal-dark:#05463e; --coral:#b93a14; --coral-dark:#9c2f0f;
+    --wa:#0e7a3c; --wa-dark:#0a6130; --line:#b9d2cd; --offer-bg:#fdf0e7;
+    --err:#b3261e; --shadow:0 10px 28px rgba(5,70,62,.16);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1f1d; --soft:#14322e; --ink:#f2faf8; --muted:#c3dcd6;
+      --teal:#5fd3c0; --teal-dark:#8fe3d4; --coral:#ff9a6b; --coral-dark:#ffb08a;
+      --wa:#2fbf63; --wa-dark:#4ad07c; --line:#2c4f49; --offer-bg:#33231a;
+      --err:#ff9a86; --shadow:0 10px 28px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:19px; line-height:1.5;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  [hidden]{display:none !important}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{line-height:1.12;margin:0}
+  button,input,textarea{font:inherit}
+  button{cursor:pointer}
+  button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:4px solid var(--teal);outline-offset:2px}
+
+  /* ---------- Primera pantalla ---------- */
+  .hero{padding:28px 0 44px}
+  .logo-wrap{background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px 20px;margin:0 0 22px;text-align:center;box-shadow:var(--shadow)}
+  .logo{display:block;width:min(230px,68vw);height:auto;margin:0 auto}
+  .hero-foto{margin:0 0 28px;border:2px solid var(--line);border-radius:22px;overflow:hidden;background:var(--soft);box-shadow:var(--shadow)}
+  .hero-foto img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+  .hero-foto figcaption{padding:11px 16px;font-size:1rem;font-weight:700;color:var(--muted);background:var(--bg)}
+  .fotos-genericas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+  .fotos-genericas figure{margin:0;border:2px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg)}
+  .fotos-genericas img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+  .fotos-genericas figcaption{padding:9px 12px;font-size:.95rem;font-weight:700;color:var(--muted)}
+  .today{display:inline-block;background:var(--soft);border:2px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:700;font-size:1.05rem;color:var(--teal-dark)}
+  h1{font-size:clamp(2.4rem,9vw,3.6rem);font-weight:800;letter-spacing:-.01em;margin-top:20px}
+  h1 .hl{color:var(--coral)}
+  .lede{font-size:1.3rem;font-weight:600;color:var(--muted);margin:16px 0 30px}
+  .pasos{list-style:none;margin:0 0 34px;padding:0;display:grid;gap:16px}
+  .pasos li{display:flex;align-items:center;gap:18px;font-size:1.35rem;font-weight:800}
+  .pasos .num{flex:none;width:58px;height:58px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:1.7rem;font-weight:800}
+  @media (prefers-color-scheme: dark){ .pasos .num{color:#06231f} }
+  .btn-sitios{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    width:100%;min-height:88px;padding:20px 24px;border:0;border-radius:22px;
+    background:var(--coral);color:#fff;font-size:clamp(1.35rem,5.5vw,1.65rem);
+    font-weight:800;line-height:1.25;box-shadow:var(--shadow);
+  }
+  .btn-sitios:active{background:var(--coral-dark)}
+  @media (prefers-color-scheme: dark){ .btn-sitios{color:#2b1206} }
+  .sin-registro{text-align:center;font-weight:700;color:var(--muted);margin:18px 0 0;font-size:1.1rem}
+  .guardar-inicio{margin-top:20px}
+  .btn-guardar{
+    display:flex;align-items:center;justify-content:center;gap:16px;text-align:left;
+    width:100%;min-height:96px;padding:18px 24px;border:0;border-radius:22px;
+    background:var(--teal);color:#fff;box-shadow:var(--shadow);line-height:1.25;
+  }
+  .btn-guardar:active{background:var(--teal-dark)}
+  @media (prefers-color-scheme: dark){ .btn-guardar{color:#06231f} }
+  .btn-guardar svg{width:42px;height:42px;flex:none}
+  .btn-guardar .guardar-titulo{display:block;font-size:clamp(1.35rem,5.5vw,1.65rem);font-weight:800}
+  .btn-guardar .guardar-sub{display:block;font-size:1.05rem;font-weight:700;margin-top:3px}
+  .guardar-pasos{
+    margin-top:16px;background:var(--soft);border:3px solid var(--teal);
+    border-radius:22px;padding:22px;font-size:1.2rem;font-weight:600;line-height:1.55;
+    scroll-margin-top:16px;
+  }
+  .guardar-pasos strong{display:block;font-size:1.3rem;font-weight:800;color:var(--teal-dark);margin-bottom:8px}
+  .guardar-pasos ol{margin:0;padding-left:1.4em;display:grid;gap:10px}
+  .guardar-pasos .guardar-nombre{margin:14px 0 0;font-weight:800}
+
+  /* ---------- Lista de sitios ---------- */
+  section{padding:48px 0}
+  .sec-titulo{font-size:clamp(2rem,7vw,2.7rem);font-weight:800}
+  .sec-ayuda{font-size:1.25rem;font-weight:600;color:var(--muted);margin:12px 0 30px}
+  .city-title{font-size:1.7rem;font-weight:800;color:var(--teal-dark);margin:0 0 16px}
+  .cards{display:grid;gap:28px}
+  .card{background:var(--bg);border:3px solid var(--teal);border-radius:26px;padding:26px 22px;box-shadow:var(--shadow)}
+  .card .foto{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;margin-bottom:18px;background:var(--soft)}
+  .card .foto-tere{object-position:center 6%}
+  .card .foto-nota{font-size:1rem;font-weight:700;color:var(--muted);margin:-8px 0 14px}
+  .card h3{font-size:2rem;font-weight:800}
+  .card .zone{font-size:1.2rem;font-weight:700;color:var(--muted);margin-top:2px}
+  .card .address{font-size:1.15rem;font-weight:700;color:var(--teal-dark);margin-top:14px;line-height:1.45}
+  .card .offer{background:var(--offer-bg);border:2px solid var(--coral);border-radius:16px;padding:14px 18px;margin-top:16px;font-size:1.3rem;font-weight:800;color:var(--coral)}
+  .menu-dia{background:var(--soft);border-radius:16px;padding:16px 18px;margin-top:16px}
+  .menu-dia h4{font-size:1.25rem;font-weight:800;color:var(--teal-dark);margin:0;display:flex;justify-content:space-between;gap:12px}
+  .menu-dia .menu-precio{color:var(--coral);white-space:nowrap}
+  .menu-dia p{margin:8px 0 0;font-size:1.15rem;white-space:pre-line}
+  .llevar-box{background:var(--offer-bg);border:2px solid var(--coral);border-radius:16px;padding:16px 18px;margin-top:16px}
+  .llevar-box strong{font-size:1.25rem;color:var(--coral)}
+  .llevar-box p{margin:6px 0 0;font-weight:600}
+  .btn-reservar{
+    width:100%;min-height:84px;margin-top:22px;padding:16px 20px;border:0;border-radius:18px;
+    background:var(--wa);color:#fff;font-size:1.55rem;font-weight:800;line-height:1.25;
+    box-shadow:var(--shadow);
+  }
+  .btn-reservar small{display:block;font-size:1.05rem;font-weight:700;margin-top:2px}
+  .btn-reservar:active{background:var(--wa-dark)}
+  @media (prefers-color-scheme: dark){ .btn-reservar{color:#052e16} }
+  .semana{margin-top:6px}
+  .dias-titulo{font-size:1.3rem;font-weight:800;margin:24px 0 6px}
+  .dias-ayuda{font-size:1.1rem;font-weight:600;color:var(--muted);margin:0 0 14px}
+  .dias-botones{display:grid;gap:12px}
+  .dia-btn{
+    width:100%;min-height:70px;padding:14px 18px;border-radius:18px;
+    border:3px solid var(--wa);background:var(--bg);color:var(--ink);
+    font-size:1.25rem;font-weight:800;text-align:center;line-height:1.3;
+  }
+  .dia-btn small{display:block;font-size:1.05rem;font-weight:700;color:var(--muted)}
+  .dia-btn:active,.dia-btn:hover{background:var(--wa);color:#fff}
+  .dia-btn:active small,.dia-btn:hover small{color:#fff}
+  .btn-llevar{
+    width:100%;min-height:76px;margin-top:16px;padding:16px 20px;border:0;border-radius:18px;
+    background:var(--coral);color:#fff;font-size:1.3rem;font-weight:800;line-height:1.3;
+  }
+  @media (prefers-color-scheme: dark){ .btn-llevar{color:#2b1206} }
+  .btn-llamar{
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    width:100%;min-height:84px;margin-top:16px;padding:16px 20px;
+    border-radius:18px;background:var(--teal);color:#fff;
+    font-size:1.55rem;font-weight:800;line-height:1.25;text-align:center;
+    text-decoration:none;box-shadow:var(--shadow);
+  }
+  .btn-llamar:active{background:var(--teal-dark)}
+  @media (prefers-color-scheme: dark){ .btn-llamar{color:#06231f} }
+  .btn-llamar svg{width:34px;height:34px;flex:none}
+  .btn-llamar small{display:block;font-size:1.1rem;font-weight:700;margin-top:2px}
+  .btn-llamar-grande{min-height:112px;font-size:1.85rem;border-radius:22px}
+  .btn-llamar-grande svg{width:40px;height:40px}
+  .btn-llamar-grande small{font-size:1.2rem}
+  .horas-reserva{background:var(--soft);border:3px solid var(--teal);border-radius:18px;padding:18px;margin-top:18px}
+  .horas-reserva strong{display:block;font-size:1.3rem;font-weight:800;color:var(--teal-dark);line-height:1.3}
+  .horas-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .hora-chip{display:inline-flex;align-items:center;min-height:56px;padding:8px 22px;border-radius:999px;background:var(--teal);color:#fff;font-size:1.45rem;font-weight:800}
+  @media (prefers-color-scheme: dark){ .hora-chip{color:#06231f} }
+  .horas-reserva p{margin:12px 0 0;font-size:1.12rem;font-weight:700;line-height:1.5}
+  .reserva-rapida{margin-top:20px}
+  .reserva-rapida-titulo{font-size:1.3rem;font-weight:800;margin:0 0 12px}
+  .reserva-rapida-botones{display:grid;gap:12px}
+  @media (min-width:560px){ .reserva-rapida-botones{grid-template-columns:repeat(3,1fr)} }
+  .reserva-rapida-btn{min-height:84px;padding:14px 16px;border-radius:18px;border:3px solid var(--wa);background:var(--wa);color:#fff;font-size:1.3rem;font-weight:800;line-height:1.25;text-align:center}
+  .reserva-rapida-btn small{display:block;font-size:1rem;font-weight:700;margin-top:4px;line-height:1.35}
+  .reserva-rapida-btn[data-reserva-cuando="manana"]{border-color:var(--teal);background:var(--teal)}
+  .reserva-rapida-btn[data-reserva-cuando="otro"]{border-color:var(--teal);background:var(--bg);color:var(--teal-dark)}
+  .reserva-rapida-btn:active{filter:brightness(.92)}
+  @media (prefers-color-scheme: dark){
+    .reserva-rapida-btn{color:#052e16}
+    .reserva-rapida-btn[data-reserva-cuando="manana"]{color:#06231f}
+    .reserva-rapida-btn[data-reserva-cuando="otro"]{color:var(--teal-dark)}
+  }
+  .reserva-rapida-btn.sin-hora{opacity:.72}
+  .horas-opciones{display:flex;flex-wrap:wrap;gap:12px}
+  .hora-opcion{display:inline-flex;align-items:center;gap:10px;min-height:68px;padding:12px 20px;border:3px solid var(--line);border-radius:999px;background:var(--bg);font-size:1.35rem;font-weight:800;cursor:pointer}
+  .field .hora-opcion input{width:30px;height:30px;min-height:0;padding:0;margin:0;accent-color:var(--wa);cursor:pointer}
+  .hora-opcion:has(input:checked){border-color:var(--wa);background:var(--soft)}
+  .hora-opcion:has(input:focus-visible){outline:4px solid var(--teal);outline-offset:2px}
+  .hora-opcion:has(input:disabled){opacity:.55;cursor:not-allowed}
+  .resumen .horas-aceptadas{font-size:1.15rem;font-weight:800;color:var(--teal-dark);margin-top:8px;line-height:1.45}
+
+  /* ---------- Formulario ---------- */
+  .resumen{background:var(--soft);border:3px solid var(--teal);border-radius:22px;padding:22px;margin-bottom:26px}
+  .resumen .que{font-size:1.45rem;font-weight:800;line-height:1.4}
+  .resumen .donde{font-size:1.15rem;font-weight:700;color:var(--teal-dark);margin-top:8px;line-height:1.45}
+  .resumen .menu-visto{font-size:1.1rem;font-weight:600;margin-top:8px}
+  .volver{
+    margin-top:18px;min-height:58px;padding:12px 22px;border-radius:999px;
+    border:3px solid var(--teal);background:var(--bg);color:var(--teal-dark);
+    font-size:1.15rem;font-weight:800;
+  }
+  .field{margin-bottom:24px}
+  .field label{display:block;font-size:1.35rem;font-weight:800;margin-bottom:10px}
+  .field input,.field textarea{
+    width:100%;min-height:72px;padding:16px 18px;border:3px solid var(--line);
+    border-radius:16px;background:var(--bg);color:var(--ink);font-size:1.3rem;font-weight:600;
+  }
+  .field textarea{min-height:110px;resize:vertical}
+  .field input:focus,.field textarea:focus{border-color:var(--teal)}
+  .hint{color:var(--muted);font-weight:600;font-size:1.05rem;margin-top:8px}
+  .stepper{display:flex;align-items:center;gap:14px}
+  .stepper button{width:72px;height:72px;flex:none;border-radius:16px;border:3px solid var(--line);background:var(--bg);color:var(--ink);font-size:2rem;font-weight:800}
+  .stepper output{font-size:1.4rem;font-weight:800;min-width:150px;text-align:center}
+  .error{color:var(--err);font-weight:800;font-size:1.2rem;margin:0 0 18px}
+  .preview{background:var(--soft);border-radius:16px;padding:18px;font-size:1.1rem;font-weight:600;white-space:pre-line;margin-bottom:22px;line-height:1.55}
+  .preview strong{display:block;font-size:1.2rem;margin-bottom:6px}
+  .btn-wa{
+    display:flex;align-items:center;justify-content:center;gap:12px;width:100%;
+    min-height:88px;padding:20px 24px;border:0;border-radius:22px;
+    background:var(--wa);color:#fff;font-size:clamp(1.3rem,5.5vw,1.55rem);
+    font-weight:800;line-height:1.25;box-shadow:var(--shadow);text-align:center;
+  }
+  .btn-wa:active{background:var(--wa-dark)}
+  .btn-wa svg{width:30px;height:30px;flex:none}
+  @media (prefers-color-scheme: dark){ .btn-wa{color:#052e16} }
+  .despues{text-align:center;font-weight:700;color:var(--muted);margin:18px 0 0;font-size:1.1rem}
+  .pendiente{background:var(--offer-bg);border:3px solid var(--coral);border-radius:16px;padding:16px 18px;margin:0 0 22px;font-size:1.2rem;font-weight:800;line-height:1.5}
+  .aviso-30{background:var(--offer-bg);border:3px solid var(--coral);border-radius:16px;padding:16px 18px;margin-top:14px;font-size:1.15rem;font-weight:700;line-height:1.5}
+  .aviso-30 button{display:block;margin-top:14px;min-height:60px;padding:12px 22px;border-radius:999px;border:0;background:var(--teal);color:#fff;font-size:1.15rem;font-weight:800}
+  @media (prefers-color-scheme: dark){ .aviso-30 button{color:#06231f} }
+  .dia-btn.dia-pronto{border-style:dashed;color:var(--muted)}
+
+
+  .confianza{text-align:center;font-weight:700;color:var(--teal-dark);margin:10px 0 0;font-size:1.1rem}
+  .momentos-titulo{font-size:1.3rem;font-weight:800;margin:0 0 12px}
+  .momentos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0 0 30px}
+  @media (min-width:560px){ .momentos{grid-template-columns:repeat(3,1fr)} }
+  .momento-btn{min-height:68px;padding:12px 10px;border-radius:18px;border:3px solid var(--teal);background:var(--bg);color:var(--ink);font-size:1.2rem;font-weight:800;line-height:1.25}
+  .momento-btn[aria-pressed="true"]{background:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){ .momento-btn[aria-pressed="true"]{color:#06231f} }
+  .sin-resultados{background:var(--offer-bg);border:2px solid var(--coral);border-radius:18px;padding:18px;font-size:1.2rem;font-weight:700;margin:0 0 24px}
+  .frescura{display:inline-block;background:var(--soft);border:2px solid var(--line);border-radius:999px;padding:5px 14px;margin-top:10px;font-weight:800;font-size:1rem;color:var(--teal-dark)}
+  .resumen-ficha{font-size:1.2rem;font-weight:800;margin-top:14px;line-height:1.45}
+  .avisos{margin-top:44px;background:var(--soft);border:3px solid var(--teal);border-radius:26px;padding:26px 22px}
+  .avisos h3{font-size:1.7rem;font-weight:800}
+  .avisos p{font-size:1.15rem;font-weight:600;color:var(--muted);margin:10px 0 18px}
+  .btn-avisos{width:100%;min-height:76px;padding:16px 20px;border:0;border-radius:18px;background:var(--teal);color:#fff;font-size:1.3rem;font-weight:800;line-height:1.3}
+  @media (prefers-color-scheme: dark){ .btn-avisos{color:#06231f} }
+  .avisos form{margin-top:22px}
+  .avisos fieldset{border:0;margin:0 0 24px;padding:0}
+  .avisos legend{font-size:1.35rem;font-weight:800;margin-bottom:6px;padding:0}
+  .avisos .tipos-ayuda{font-size:1.05rem;font-weight:600;color:var(--muted);margin:0 0 14px}
+  .tipos-avisos{display:grid;gap:12px}
+  @media (min-width:560px){ .tipos-avisos{grid-template-columns:1fr 1fr} }
+  .tipo-avisos{
+    display:flex;align-items:center;gap:14px;min-height:72px;
+    padding:14px 16px;border:3px solid var(--line);border-radius:16px;
+    background:var(--bg);font-size:1.2rem;font-weight:800;line-height:1.25;cursor:pointer;
+  }
+  .tipo-avisos input{flex:none;width:34px;height:34px;margin:0;accent-color:var(--wa);cursor:pointer}
+  .tipo-avisos:has(input:checked){border-color:var(--wa);background:var(--soft)}
+  .tipo-avisos:has(input:focus-visible){outline:4px solid var(--teal);outline-offset:2px}
+  footer{border-top:2px solid var(--line);padding:26px 0 36px;text-align:center;color:var(--muted);font-weight:700}
+
+  /* ---------- Lista compacta de sitios (detalle al tocar) ----------
+     Solo se aplica cuando el script añade .compacta al body: sin
+     JavaScript las fichas completas se ven como siempre. */
+  body.compacta .cards{gap:14px}
+  body.compacta .card{padding:0;overflow:hidden;border-width:2px;border-radius:20px}
+  .compact-row{
+    display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;
+    align-items:center;width:100%;min-height:100px;padding:12px 14px;
+    border:0;background:var(--bg);color:var(--ink);text-align:left;
+  }
+  .compact-row:active{background:var(--soft)}
+  .compact-thumb{width:76px;height:76px;border-radius:14px;object-fit:cover;background:var(--soft);display:block}
+  .compact-thumb-tere{object-position:center 6%}
+  .compact-main{min-width:0;display:block}
+  .compact-name{display:block;font-size:1.28rem;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+  .compact-zone{display:block;font-size:1rem;font-weight:700;color:var(--muted);margin-top:2px}
+  .compact-meta{display:block;font-size:.95rem;font-weight:700;color:var(--coral);margin-top:3px}
+  .estado-badge{
+    display:inline-block;margin-top:7px;padding:4px 12px;border-radius:999px;
+    background:var(--soft);border:2px solid var(--teal);color:var(--teal-dark);
+    font-size:.92rem;font-weight:800;line-height:1.3;
+  }
+  .estado-badge.cerrado{background:var(--offer-bg);border-color:var(--coral);color:var(--coral)}
+  .compact-chevron{font-size:2rem;font-weight:800;color:var(--teal-dark);line-height:1;transition:transform .2s}
+  .compact-row[aria-expanded="true"] .compact-chevron{transform:rotate(90deg)}
+  .compact-ver{display:block;font-size:.85rem;font-weight:800;color:var(--teal-dark);text-align:center;margin-top:2px}
+  .card-detail{padding:4px 18px 22px;border-top:2px solid var(--line)}
+  .card-detail .foto{margin-top:16px}
+  @media (max-width:380px){
+    .compact-row{grid-template-columns:64px minmax(0,1fr) auto;gap:11px;padding:11px 12px}
+    .compact-thumb{width:64px;height:64px}
+    .compact-name{font-size:1.15rem}
+  }
+
+  /* compacta-2026-12-17: cabecera móvil compacta, logo pequeño,
+     tira de fotos genéricas y negocios visibles en la primera pantalla */
+  .wrap{padding:0 14px}
+  .hero{padding:10px 0 12px}
+  .cabecera-compacta{display:flex;align-items:center;gap:12px}
+  .cabecera-compacta .logo-wrap{flex:none;padding:6px 8px;margin:0;border-radius:14px;border-width:1px}
+  .cabecera-compacta .logo{width:min(104px,32vw)}
+  .cabecera-compacta .today{padding:3px 10px;font-size:.82rem;border-width:1px}
+  .cabecera-compacta h1{font-size:clamp(1.4rem,6vw,1.9rem);margin-top:6px}
+  .lede{font-size:1rem;margin:8px 0 0}
+  .tira-fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .tira-fotos figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+  .tira-fotos img{display:block;width:100%;height:72px;object-fit:cover}
+  .tira-fotos figcaption{padding:4px 6px;font-size:.72rem;font-weight:700;line-height:1.25;color:var(--muted)}
+  .btn-sitios{min-height:54px;padding:10px 14px;border-radius:16px;font-size:1.12rem;margin-top:10px}
+  .guardar-inicio{margin-top:8px}
+  .btn-guardar{min-height:54px;padding:9px 14px;border-radius:16px;gap:10px}
+  .btn-guardar svg{width:28px;height:28px}
+  .btn-guardar .guardar-titulo{font-size:1.02rem}
+  .btn-guardar .guardar-sub{font-size:.85rem}
+  .guardar-pasos{margin-top:10px;padding:14px;font-size:1rem;border-radius:16px}
+  .sin-registro{margin:8px 0 0;font-size:.9rem}
+  .confianza{margin:4px 0 0;font-size:.9rem}
+  .pasos-wrap{padding:6px 14px 10px}
+  .pasos{margin:0 0 6px;gap:8px}
+  .pasos li{font-size:1rem;gap:10px}
+  .pasos .num{width:30px;height:30px;font-size:1rem}
+  section{padding:14px 0 28px}
+  .sec-titulo{font-size:clamp(1.45rem,6vw,1.9rem)}
+  .sec-ayuda{font-size:.95rem;margin:10px 0 0}
+  .momentos-titulo{font-size:1.05rem;margin:0 0 6px}
+  .momentos{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0 0 12px;padding-bottom:2px}
+  .momento-btn{flex:none;min-height:42px;padding:7px 13px;border-radius:999px;border-width:2px;font-size:.95rem}
+  .city-title{font-size:1.2rem;margin:0 0 8px}
+  @media(min-width:640px){.tira-fotos img{height:90px}}
+
+  /* escala-tarjetas-2026-12-17: la tarjeta se hace algo más pequeña
+     automáticamente según cuántos negocios haya (clase puesta por JS
+     contando las fichas): <=3 grandes, 4-6 medianas en 2 columnas,
+     7-12 compactas en 2/3 columnas, >12 filas pequeñas de lista.
+     Nombre siempre >=.98rem y zona/oferta/estado >=.76rem; toda la
+     tarjeta es el botón (alto mínimo 64px, más que los 44px táctiles).
+     Al tocar se abre la ficha completa de siempre, a todo el ancho. */
+  body.tier-1 .cards{gap:14px}
+  body.tier-1 .compact-row{grid-template-columns:84px minmax(0,1fr) auto;min-height:108px}
+  body.tier-1 .compact-thumb{width:84px;height:84px}
+  body.tier-1 .compact-name{font-size:1.32rem}
+  body.tier-2 .cards{grid-template-columns:1fr 1fr;gap:10px}
+  body.tier-3 .cards{grid-template-columns:1fr 1fr;gap:8px}
+  @media(min-width:640px){body.tier-3 .cards{grid-template-columns:repeat(3,1fr)}}
+  body.tier-2 .compact-row,body.tier-3 .compact-row{
+    grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;
+    align-items:start;gap:7px;height:100%;padding:9px;min-height:44px}
+  body.tier-2 .compact-thumb{width:100%;height:72px;border-radius:11px}
+  body.tier-3 .compact-thumb{width:100%;height:56px;border-radius:10px}
+  body.tier-2 .compact-name{font-size:1.06rem}
+  body.tier-3 .compact-name{font-size:.98rem}
+  body.tier-2 .compact-zone{font-size:.88rem}
+  body.tier-3 .compact-zone{font-size:.82rem}
+  body.tier-2 .compact-meta{font-size:.85rem}
+  body.tier-3 .compact-meta{font-size:.8rem}
+  body.tier-2 .estado-badge{font-size:.8rem;padding:3px 9px;margin-top:5px}
+  body.tier-3 .estado-badge{font-size:.76rem;padding:2px 8px;margin-top:4px}
+  body.tier-2 .compact-row>span:last-child,body.tier-3 .compact-row>span:last-child{
+    display:flex;align-items:center;gap:5px}
+  body.tier-2 .compact-chevron,body.tier-3 .compact-chevron{font-size:1.35rem}
+  body.tier-2 .compact-ver,body.tier-3 .compact-ver{font-size:.8rem;margin-top:0}
+  body.tier-2 .card:has(.card-detail:not([hidden])),
+  body.tier-3 .card:has(.card-detail:not([hidden])){grid-column:1/-1}
+  body.tier-4 .cards{gap:8px}
+  @media(min-width:640px){body.tier-4 .cards{grid-template-columns:1fr 1fr}}
+  body.tier-4 .compact-row{grid-template-columns:48px minmax(0,1fr) auto;gap:10px;
+    min-height:64px;padding:8px 10px}
+  body.tier-4 .compact-thumb{width:48px;height:48px;border-radius:10px}
+  body.tier-4 .compact-name{font-size:1rem}
+  body.tier-4 .compact-zone{font-size:.82rem}
+  body.tier-4 .compact-meta{font-size:.8rem}
+  body.tier-4 .estado-badge{font-size:.76rem;padding:2px 8px;margin-top:4px}
+  body.tier-4 .compact-chevron{font-size:1.4rem}
+  body.tier-4 .compact-ver{font-size:.76rem}
+</style>
+</head>
+<body>
+
+<main id="inicio">
+
+  <!-- PRIMERA PANTALLA -->
+  <div class="wrap hero">
+    <div>
+      <div class="cabecera-compacta"><div class="logo-wrap"><img class="logo" src="assets/logo-mesas-libres-hoy.webp" width="800" height="688" alt="Mesas Libres Hoy y comida para llevar" /></div><div><span class="today" id="todayLabel">Hoy</span><h1>Mesas libres <span class="hl">esta semana</span> cerca de ti</h1></div></div>
+      <p class="lede">Reserva tu mesa para hoy o para cualquier día de la semana, o pide comida para llevar en bares y restaurantes de Almería.</p>
+      <div class="tira-fotos" aria-label="Fotos de hostelería">
+        <figure class="hero-foto">
+        <img src="assets/generica-terraza.webp" width="1200" height="680" alt="Terraza de un bar con mesas y sombrillas en un día soleado" />
+        <figcaption>Terrazas, bares y restaurantes cerca de ti</figcaption>
+      </figure>
+        <figure>
+          <img src="assets/generica-interior-bar.webp" width="900" height="692" loading="lazy" decoding="async" alt="Interior luminoso de un bar con mesas y barra" />
+          <figcaption>Bares y restaurantes de Almería</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/generica-comida-para-llevar.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Bolsa y envases de comida para llevar listos para recoger en la barra de un bar" />
+          <figcaption>Comida para llevar para recoger hoy</figcaption>
+        </figure>
+      </div>
+
+      <button class="btn-sitios" type="button" id="verSitios" aria-expanded="true" aria-controls="mesas">Ver sitios libres y comidas para llevar</button>
+
+      <div class="guardar-inicio" id="guardarInicio">
+        <button class="btn-guardar" type="button" id="guardarPantalla" aria-expanded="false" aria-controls="guardarPasos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8v6M9 11h6"/><path d="M10.5 18.5h3"/></svg>
+          <span>
+            <span class="guardar-titulo">Guardar en mi pantalla de inicio</span>
+            <span class="guardar-sub">Para no perder este enlace: te quedará como una app más en tu móvil.</span>
+          </span>
+        </button>
+        <div class="guardar-pasos" id="guardarPasos" hidden>
+          <strong id="guardarPasosTitulo">Guárdalo en tu móvil</strong>
+          <ol id="guardarPasosLista">
+            <li>En iPhone: toca <b>Compartir</b> y después <b>«Añadir a pantalla de inicio»</b>.</li>
+            <li>En Android: toca el menú <b>⋮</b> del navegador y después <b>«Añadir a pantalla de inicio»</b> o <b>«Instalar app»</b>.</li>
+          </ol>
+          <p class="guardar-nombre">Se llamará «Reserva mesas y comidas para llevar».</p>
+        </div>
+      </div>
+
+</div>
+  </div>
+
+  <!-- LISTA DE SITIOS -->
+  <section id="mesas">
+    <div class="wrap">
+      <p class="momentos-titulo" id="momentosTitulo">¿Qué buscas?</p>
+      <div class="momentos" role="group" aria-labelledby="momentosTitulo">
+        <button class="momento-btn" type="button" data-momento="todo" aria-pressed="true">Todo</button>
+        <button class="momento-btn" type="button" data-momento="llevar" aria-pressed="false">Para llevar</button>
+        <button class="momento-btn" type="button" data-momento="mesas" aria-pressed="false">Mesas libres</button>
+      </div>
+      <p class="sin-resultados" id="sinResultados" hidden>Ahora mismo no hay sitios confirmados para eso. Toca «Todo» para ver todos los sitios de esta semana.</p>
+
+      <h3 class="city-title">Vícar</h3>
+      <div class="cards" id="cardsReal">
+
+        <article class="card" data-zone="La Gangosa, Vícar" data-negocio="Pollos D'Lola" data-oferta="Comida preparada para llevar" data-direccion="Blvr. Ciudad de Vícar, 577, 04738 La Gangosa, Vícar (Almería)" data-telefono="+34685135312" data-real="1" data-menu="" data-menu-precio="" data-para-llevar="1" data-solo-llevar="1" data-solo-llamar="1" data-dias-abierto="4,5,6,0" data-abre="08:30" data-cierra="16:30" data-horario="Jueves a domingo, de 8:30 a 16:30" data-actualizado="2026-12-15">
+          <img class="foto" src="assets/pollos-dlola.jpg" width="800" height="266" loading="lazy" decoding="async" alt="Pollo asado con patatas de Pollos D'Lola" />
+          <h3>Pollos D'Lola</h3>
+          <div class="zone">La Gangosa, Vícar</div>
+          <div class="address">Dirección: Blvr. Ciudad de Vícar, 577, 04738 La Gangosa, Vícar (Almería)</div>
+          <a class="btn-llamar btn-llamar-grande" href="tel:+34685135312" aria-label="Llamar para pedir a Pollos D'Lola">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>Llamar para pedir<small>jueves a domingo, 8:30-16:30</small></span>
+          </a>
+        </article>
+
+        <article class="card" data-zone="Vícar" data-hora="08:00" data-horas-reserva="08:00" data-personas="2" data-negocio="Cafetería Tere" data-oferta="" data-direccion="Bulevar Ciudad de Vícar, 764, 04738 La Gangosa, Vícar (Almería)" data-telefono="+34677415102" data-real="1" data-menu="" data-menu-precio="" data-para-llevar="1" data-actualizado="">
+          <img class="foto foto-tere" src="assets/cafeteria-tere.jpg" width="499" height="500" loading="lazy" decoding="async" alt="Fachada de Cafetería Tere, con su rótulo y el toldo naranja de desayunos y aperitivos" />
+          <h3>Cafetería Tere</h3>
+          <div class="zone">Vícar</div>
+          <div class="address">Dirección: Bulevar Ciudad de Vícar, 764, 04738 La Gangosa, Vícar (Almería)</div>
+          <div class="horas-reserva">
+            <strong>Horas en las que este negocio acepta reservas de mesa</strong>
+            <div class="horas-chips"><span class="hora-chip">08:00</span></div>
+            <p>Solo puedes reservar a esta hora, con al menos 30 minutos de antelación. Tu reserva queda pendiente hasta que el negocio te confirme por WhatsApp.</p>
+          </div>
+          <div class="reserva-rapida">
+            <p class="reserva-rapida-titulo">¿Cuándo quieres reservar?</p>
+            <div class="reserva-rapida-botones" role="group" aria-label="Reservar mesa en Cafetería Tere">
+              <button class="reserva-rapida-btn" type="button" data-reserva-cuando="hoy">Reserva hoy<small>a las 08:00</small></button>
+              <button class="reserva-rapida-btn" type="button" data-reserva-cuando="manana">Reserva mañana<small>a las 08:00</small></button>
+              <button class="reserva-rapida-btn" type="button" data-reserva-cuando="otro">Reserva para otro día<small>Elige el día de la semana</small></button>
+            </div>
+          </div>
+          <button class="btn-reservar" type="button" aria-expanded="false" aria-controls="semana-tere">Reservar<small>Ver las mesas libres de toda la semana</small></button>
+          <div class="semana" id="semana-tere" hidden>
+          <p class="dias-titulo">Mesas libres de la semana</p>
+          <p class="dias-ayuda">Toca el día que quieras reservar, solo a las horas que acepta este negocio y con al menos 30 minutos de antelación. La reserva queda pendiente hasta que el negocio te confirme por WhatsApp. Cada mesa caduca al pasar su hora, y los días pasados desaparecen solos:</p>
+          <div class="dias-botones">
+            <button class="dia-btn want" type="button" data-fecha="2026-12-18" data-dia="viernes 18 de diciembre">Reservar el viernes 18 de diciembre<small>a las 08:00 · quedan 2 mesas libres</small><small>Mesa para 2 personas</small></button>
+            <button class="dia-btn want" type="button" data-fecha="2026-12-19" data-dia="sábado 19 de diciembre">Reservar el sábado 19 de diciembre<small>a las 08:00 · quedan 2 mesas libres</small><small>Mesa para 2 personas</small></button>
+            <button class="dia-btn want" type="button" data-fecha="2026-12-20" data-dia="domingo 20 de diciembre">Reservar el domingo 20 de diciembre<small>a las 08:00 · quedan 2 mesas libres</small><small>Mesa para 2 personas</small></button>
+            <button class="dia-btn want" type="button" data-fecha="2026-12-21" data-dia="lunes 21 de diciembre">Reservar el lunes 21 de diciembre<small>a las 08:00 · quedan 2 mesas libres</small><small>Mesa para 2 personas</small></button>
+            <button class="dia-btn want" type="button" data-fecha="2026-12-22" data-dia="martes 22 de diciembre">Reservar el martes 22 de diciembre<small>a las 08:00 · quedan 2 mesas libres</small><small>Mesa para 2 personas</small></button>
+            <button class="dia-btn want" type="button" data-fecha="2026-12-23" data-dia="miércoles 23 de diciembre">Reservar el miércoles 23 de diciembre<small>a las 08:00 · quedan 2 mesas libres</small><small>Mesa para 2 personas</small></button>
+            <button class="dia-btn want" type="button" data-fecha="2026-12-24" data-dia="jueves 24 de diciembre">Reservar el jueves 24 de diciembre<small>a las 08:00 · quedan 2 mesas libres</small><small>Mesa para 2 personas</small></button>
+          </div>
+          </div>
+          <a class="btn-llamar" href="tel:+34677415102" aria-label="Llamar a Cafetería Tere">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>Llamar</span>
+          </a>
+        </article>
+
+        <article class="card" data-zone="Vícar" data-hora="06:00" data-horas-reserva="06:00" data-personas="2" data-negocio="Manolo" data-oferta="Zumo Gratis" data-direccion="Carril Las Fresas, 11, Vícar (Almería)" data-telefono="+34677415102" data-real="1" data-menu="" data-menu-precio="" data-para-llevar="1" data-actualizado="">
+          <img class="foto" src="assets/manolo-desayuno.jpg" width="711" height="352" loading="lazy" decoding="async" alt="Foto ilustrativa de un desayuno en la terraza de un bar: tostada, café con leche y zumo de naranja" />
+          <p class="foto-nota">Foto ilustrativa</p>
+          <h3>Manolo</h3>
+          <div class="zone">Vícar</div>
+          <div class="address">Dirección: Carril Las Fresas, 11, Vícar (Almería)</div>
+          <div class="offer">Oferta: Zumo Gratis</div>
+          <div class="horas-reserva">
+            <strong>Horas en las que este negocio acepta reservas de mesa</strong>
+            <div class="horas-chips"><span class="hora-chip">06:00</span></div>
+            <p>Solo puedes reservar a esta hora, con al menos 30 minutos de antelación. Tu reserva queda pendiente hasta que el negocio te confirme por WhatsApp.</p>
+          </div>
+          <div class="reserva-rapida">
+            <p class="reserva-rapida-titulo">¿Cuándo quieres reservar?</p>
+            <div class="reserva-rapida-botones" role="group" aria-label="Reservar mesa en Manolo">
+              <button class="reserva-rapida-btn" type="button" data-reserva-cuando="hoy">Reserva hoy<small>a las 06:00</small></button>
+              <button class="reserva-rapida-btn" type="button" data-reserva-cuando="manana">Reserva mañana<small>a las 06:00</small></button>
+              <button class="reserva-rapida-btn" type="button" data-reserva-cuando="otro">Reserva para otro día<small>Elige el día de la semana</small></button>
+            </div>
+          </div>
+          <button class="btn-reservar" type="button" aria-expanded="false" aria-controls="semana-manolo">Reservar<small>Ver las mesas libres de toda la semana</small></button>
+          <div class="semana" id="semana-manolo" hidden>
+          <p class="dias-titulo">Mesas libres de la semana</p>
+          <p class="dias-ayuda">Solo salen los días con mesa libre. Toca el día que quieras reservar, solo a las horas que acepta este negocio y con al menos 30 minutos de antelación. La reserva queda pendiente hasta que el negocio te confirme por WhatsApp. Cada mesa caduca al pasar su hora, y los días pasados desaparecen solos:</p>
+          <div class="dias-botones">
+            <button class="dia-btn want" type="button" data-fecha="2026-12-18" data-dia="viernes 18 de diciembre">Reservar el viernes 18 de diciembre<small>a las 06:00 · quedan 3 mesas libres</small><small>Mesa para 2 personas · Oferta: Zumo Gratis</small></button>
+            <button class="dia-btn want" type="button" data-fecha="2026-12-20" data-dia="domingo 20 de diciembre">Reservar el domingo 20 de diciembre<small>a las 06:00 · quedan 3 mesas libres</small><small>Mesa para 2 personas · Oferta: Zumo Gratis</small></button>
+            <button class="dia-btn want" type="button" data-fecha="2026-12-21" data-dia="lunes 21 de diciembre">Reservar el lunes 21 de diciembre<small>a las 06:00 · quedan 3 mesas libres</small><small>Mesa para 2 personas · Oferta: Zumo Gratis</small></button>
+            <button class="dia-btn want" type="button" data-fecha="2026-12-22" data-dia="martes 22 de diciembre">Reservar el martes 22 de diciembre<small>a las 06:00 · quedan 3 mesas libres</small><small>Mesa para 2 personas · Oferta: Zumo Gratis</small></button>
+            <button class="dia-btn want" type="button" data-fecha="2026-12-23" data-dia="miércoles 23 de diciembre">Reservar el miércoles 23 de diciembre<small>a las 06:00 · quedan 3 mesas libres</small><small>Mesa para 2 personas · Oferta: Zumo Gratis</small></button>
+            <button class="dia-btn want" type="button" data-fecha="2026-12-24" data-dia="jueves 24 de diciembre">Reservar el jueves 24 de diciembre<small>a las 06:00 · quedan 3 mesas libres</small><small>Mesa para 2 personas · Oferta: Zumo Gratis</small></button>
+          </div>
+          </div>
+          <a class="btn-llamar" href="tel:+34677415102" aria-label="Llamar a Manolo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>Llamar</span>
+          </a>
+        </article>
+
+      </div>
+
+      <p class="sec-ayuda">Toca un sitio para ver su ficha completa y reservar o pedir. Solo a las horas que acepta el negocio, con al menos 30 minutos de antelación, y queda pendiente hasta que te confirme por WhatsApp. Si dice «solo llamadas», llama directamente: no atiende por WhatsApp.</p>
+
+      <div class="avisos">
+        <h3>¿Quieres que te avisemos de mesas libres?</h3>
+        <p>Solo si tú lo pides. Te avisaremos por WhatsApp cuando haya mesas libres y ofertas cerca de ti. Sin spam, y puedes darte de baja cuando quieras escribiendo «BAJA».</p>
+        <button class="btn-avisos" type="button" id="quieroAvisos" aria-expanded="false" aria-controls="avisosForm">Sí, quiero recibir avisos</button>
+        <form id="avisosForm" novalidate hidden>
+          <div class="field">
+            <label for="avisosNombre">Tu nombre</label>
+            <input id="avisosNombre" type="text" autocomplete="name" placeholder="Ejemplo: María García" maxlength="60" />
+          </div>
+          <div class="field">
+            <label for="avisosTelefono">Tu teléfono</label>
+            <input id="avisosTelefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ejemplo: 612 345 678" />
+          </div>
+          <div class="field">
+            <label for="avisosPueblo">Tu pueblo o localidad</label>
+            <input id="avisosPueblo" type="text" autocomplete="address-level2" placeholder="Ejemplo: Vícar, Aguadulce, Roquetas…" maxlength="60" />
+            <div class="hint">Así solo te avisaremos de sitios cerca de ti.</div>
+          </div>
+          <fieldset>
+            <legend>¿De qué quieres que te avisemos?</legend>
+            <p class="tipos-ayuda">Toca todo lo que quieras. Puedes elegir varias cosas.</p>
+            <div class="tipos-avisos">
+              <label class="tipo-avisos"><input type="checkbox" name="avisosTipo" value="mesas al mediodía" />Mesas al mediodía</label>
+              <label class="tipo-avisos"><input type="checkbox" name="avisosTipo" value="mesas por la noche" />Mesas por la noche</label>
+              <label class="tipo-avisos"><input type="checkbox" name="avisosTipo" value="comida para llevar" />Comida para llevar</label>
+              <label class="tipo-avisos"><input type="checkbox" name="avisosTipo" value="menú del día" />Menú del día</label>
+            </div>
+            <div class="hint">Al tocar el botón verde nos das tu permiso para avisarte por WhatsApp en tu número, solo de lo que has elegido. Puedes darte de baja escribiendo «BAJA».</div>
+          </fieldset>
+          <p class="error" id="avisosError" role="alert" hidden></p>
+          <div class="preview" id="avisosPreview" hidden><strong>Esto se enviará por WhatsApp:</strong><span id="avisosPreviewText"></span></div>
+          <button class="btn-wa" type="submit"><span>Dar mi permiso por WhatsApp</span></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULARIO: solo aparece al elegir un sitio y un día -->
+  <div class="wrap pasos-wrap">
+      <p class="sin-registro">Sin registrarte. Guardarlo es opcional.</p>
+      <p class="confianza">Solo negocios inscritos y confirmados · No pagas nada por adelantado</p>
+
+      <ol class="pasos">
+        <li><span class="num" aria-hidden="true">1</span>Toca el botón</li>
+        <li><span class="num" aria-hidden="true">2</span>Toca un sitio y elige: «Reserva hoy», «Reserva mañana» o «Reserva para otro día»</li>
+        <li><span class="num" aria-hidden="true">3</span>Reserva a la hora que acepta el negocio y espera su confirmación por WhatsApp</li>
+      </ol>
+  </div>
+
+  <section id="pedir" hidden>
+    <div class="wrap">
+      <h2 class="sec-titulo" id="pedirTitulo">Tu reserva</h2>
+      <p class="sec-ayuda" id="pedirIntro">Escribe tu nombre y tu teléfono. Después toca el botón verde y se abrirá WhatsApp para enviar la reserva.</p>
+
+      <form id="bookForm" novalidate>
+        <div class="resumen">
+          <div class="que" id="negocioElegidoTexto"></div>
+          <div class="horas-aceptadas" id="negocioHoras" hidden></div>
+          <div class="donde" id="negocioDireccion"></div>
+          <div class="menu-visto" id="negocioMenu" hidden></div>
+          <button class="volver" type="button" id="quitarNegocio">← Volver a los sitios</button>
+        </div>
+
+        <div class="field">
+          <label for="nombre">Tu nombre</label>
+          <input id="nombre" type="text" autocomplete="name" placeholder="Ejemplo: María García" maxlength="60" />
+        </div>
+
+        <div class="field">
+          <label for="telefono">Tu teléfono</label>
+          <input id="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ejemplo: 612 345 678" />
+          <div class="hint">Te confirmarán la reserva por WhatsApp en este número. Tu teléfono solo se usa para esta reserva, nada más.</div>
+        </div>
+
+        <div class="field" id="campoPedido" hidden>
+          <label for="pedido">¿Qué quieres pedir?</label>
+          <textarea id="pedido" placeholder="Ejemplo: 1 menú del día y 2 bocadillos" maxlength="300"></textarea>
+          <div class="hint">Pagas al recoger, en el propio sitio.</div>
+        </div>
+
+        <div class="field" id="campoHoraRecogida" hidden>
+          <label for="horaRecogida">Hora de recogida</label>
+          <input id="horaRecogida" type="time" aria-describedby="horaRecogidaHint" />
+          <div class="hint" id="horaRecogidaHint">¿A qué hora pasarás a recogerlo? Con al menos 30 minutos de antelación, para que el negocio pueda ver tu WhatsApp y confirmarte.</div>
+          <div class="aviso-30" id="avisoHora" role="alert" hidden>
+            <span id="avisoHoraTexto"></span>
+            <button type="button" id="usarPrimeraHora" hidden></button>
+          </div>
+        </div>
+
+        <div class="field" id="campoHoraReserva" hidden>
+          <label id="horaReservaLabel">Hora de reserva</label>
+          <div class="horas-opciones" id="horasReservaOpciones" role="radiogroup" aria-labelledby="horaReservaLabel"></div>
+          <div class="hint" id="horaReservaHint">Este negocio solo acepta reservas a estas horas, con al menos 30 minutos de antelación.</div>
+        </div>
+
+        <div class="field" id="campoPersonas">
+          <label id="personasLabel">¿Cuántos sois?</label>
+          <div class="stepper" role="group" aria-labelledby="personasLabel">
+            <button type="button" id="menos" aria-label="Una persona menos">−</button>
+            <output id="personasOut" aria-live="polite">2 personas</output>
+            <button type="button" id="mas" aria-label="Una persona más">+</button>
+          </div>
+        </div>
+
+        <p class="error" id="formError" role="alert" hidden></p>
+
+        <div class="preview" id="preview" hidden><strong>Esto se enviará por WhatsApp:</strong><span id="previewText"></span></div>
+
+        <p class="pendiente">Tu reserva o pedido queda pendiente: no está confirmado hasta que el negocio te responda por WhatsApp. Si en 10 minutos no te confirman, llama al negocio.</p>
+
+        <button class="btn-wa" type="submit">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87m8.42-18.3A11.8 11.8 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>
+          <span id="submitTexto">Enviar reserva por WhatsApp</span>
+        </button>
+        <p class="despues">Al tocar el botón se abrirá WhatsApp con el mensaje ya escrito: solo tienes que enviarlo y esperar la confirmación del negocio.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Mesas Libres Hoy · Provincia de Almería</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var WA = "34677415102";
+
+  /* Mínimo 30 minutos de antelación para reservar y para llevar:
+     el negocio necesita margen para ver el WhatsApp y confirmar. */
+  var MIN_ANTICIPACION_MS = 30 * 60 * 1000;
+  function formatoHora(d){
+    return String(d.getHours()).padStart(2, "0") + ":" +
+      String(d.getMinutes()).padStart(2, "0");
+  }
+  function primeraHoraDisponible(){
+    var d = new Date(Date.now() + MIN_ANTICIPACION_MS);
+    if (d.getSeconds() || d.getMilliseconds()){
+      d.setMinutes(d.getMinutes() + 1);
+      d.setSeconds(0, 0);
+    }
+    return d;
+  }
+  function esDemasiadoPronto(d){
+    return !d || isNaN(d) || d.getTime() - Date.now() < MIN_ANTICIPACION_MS;
+  }
+  function fechaHoraMesa(fechaIso, hora){
+    if (!fechaIso || !hora) return null;
+    var d = new Date(fechaIso + "T" + hora + ":00");
+    return isNaN(d) ? null : d;
+  }
+  /* Horas en las que el negocio acepta reservas: las dice el negocio
+     en su ficha (data-horas-reserva, separadas por comas si son
+     varias). Solo se puede reservar a esas horas, nunca a una hora
+     libre elegida por el cliente. */
+  function parseHoras(texto){
+    var vistas = {};
+    return (texto || "").split(",")
+      .map(function(h){ return h.trim(); })
+      .filter(function(h){
+        if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(h) || vistas[h]) return false;
+        vistas[h] = true;
+        return true;
+      })
+      .sort();
+  }
+  function horasReservaCard(card){
+    var horas = parseHoras(card.getAttribute("data-horas-reserva"));
+    if (!horas.length) horas = parseHoras(card.getAttribute("data-hora"));
+    return horas;
+  }
+  function textoHoras(horas){
+    if (horas.length <= 1) return horas[0] || "";
+    return horas.slice(0, -1).join(", ") + " y " + horas[horas.length - 1];
+  }
+  /* Primera hora aceptada por el negocio que aún se puede reservar
+     ese día (a 30 minutos o más de ahora), o "" si ninguna. */
+  function primeraHoraDia(fechaIso, horas){
+    var limite = Date.now() + MIN_ANTICIPACION_MS;
+    for (var i = 0; i < horas.length; i++){
+      var cuando = fechaHoraMesa(fechaIso, horas[i]);
+      if (cuando && cuando.getTime() >= limite) return horas[i];
+    }
+    return "";
+  }
+  /* Primera mesa reservable (día + hora aceptada, a 30 minutos o
+     más) de una lista de días publicados. */
+  function primeraMesaDisponible(dias, horas){
+    var limite = Date.now() + MIN_ANTICIPACION_MS;
+    var opciones = [];
+    dias.forEach(function(dia){
+      (horas && horas.length ? horas : [dia.hora]).forEach(function(hora){
+        if (hora) opciones.push({
+          fecha: dia.fecha, dia: dia.dia, hora: hora, boton: dia.boton
+        });
+      });
+    });
+    opciones.sort(function(a, b){
+      return fechaHoraMesa(a.fecha, a.hora) - fechaHoraMesa(b.fecha, b.hora);
+    });
+    for (var i = 0; i < opciones.length; i++){
+      var cuando = fechaHoraMesa(opciones[i].fecha, opciones[i].hora);
+      if (cuando && cuando.getTime() >= limite) return opciones[i];
+    }
+    return null;
+  }
+  function fechaIsoDe(d){
+    return d.getFullYear() + "-" +
+      String(d.getMonth() + 1).padStart(2, "0") + "-" +
+      String(d.getDate()).padStart(2, "0");
+  }
+  function diaTextoDe(d){
+    return d.toLocaleDateString("es-ES",
+      {weekday:"long", day:"numeric", month:"long"});
+  }
+  /* En el mensaje al negocio queda claro que él es quien confirma. */
+  var TEXTO_PENDIENTE = "Quedo pendiente de vuestra confirmación por " +
+    "WhatsApp: entiendo que no está confirmado hasta que me respondáis.";
+
+  /* Fecha de hoy */
+  var hoy = new Date();
+  var fecha = hoy.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});
+  document.getElementById("todayLabel").textContent =
+    "Hoy, " + fecha.charAt(0).toUpperCase() + fecha.slice(1);
+
+  /* compacta-2026-12-17: la lista de negocios se ve desde el principio,
+     en la primera pantalla; el botón baja hasta ella. */
+  var seccionMesas = document.getElementById("mesas");
+  var botonSitios = document.getElementById("verSitios");
+  botonSitios.addEventListener("click", function(){
+    if (seccionMesas.hidden){
+      seccionMesas.hidden = false;
+      botonSitios.setAttribute("aria-expanded", "true");
+    }
+    seccionMesas.scrollIntoView({behavior:"smooth"});
+  });
+
+  /* Personas */
+  var personas = 2;
+  var out = document.getElementById("personasOut");
+  function pintaPersonas(){
+    out.textContent = personas >= 12 ? "12+ personas" :
+      personas + (personas === 1 ? " persona" : " personas");
+  }
+  document.getElementById("menos").addEventListener("click", function(){
+    if (personas > 1){ personas--; pintaPersonas(); actualizaPreview(); }
+  });
+  document.getElementById("mas").addEventListener("click", function(){
+    if (personas < 12){ personas++; pintaPersonas(); actualizaPreview(); }
+  });
+  pintaPersonas();
+
+  /* Sin filtros: todos los negocios inscritos, ordenados alfabéticamente
+     por localidad y, dentro de cada localidad, por nombre del negocio. */
+  var listaNegocios = document.getElementById("cardsReal");
+  if (listaNegocios){
+    Array.prototype.slice.call(listaNegocios.querySelectorAll(".card"))
+      .sort(function(a, b){
+        var porLocalidad = (a.getAttribute("data-zone") || "")
+          .localeCompare(b.getAttribute("data-zone") || "", "es");
+        if (porLocalidad !== 0) return porLocalidad;
+        return (a.getAttribute("data-negocio") || "")
+          .localeCompare(b.getAttribute("data-negocio") || "", "es");
+      })
+      .forEach(function(card){ listaNegocios.appendChild(card); });
+  }
+
+  /* Menú del día y comida para llevar: solo en la tarjeta del negocio inscrito
+     que lo ofrezca (data-menu / data-para-llevar). Sin menú, no se
+     muestra ningún apartado. */
+  document.querySelectorAll('.card[data-real="1"]').forEach(function(card){
+    var menu = (card.getAttribute("data-menu") || "").trim();
+    var precio = (card.getAttribute("data-menu-precio") || "").trim();
+    if (menu){
+      var bloque = document.createElement("div");
+      bloque.className = "menu-dia";
+      var titulo = document.createElement("h4");
+      titulo.textContent = "Menú del día";
+      if (precio){
+        var precioEl = document.createElement("span");
+        precioEl.className = "menu-precio";
+        precioEl.textContent = precio;
+        titulo.appendChild(precioEl);
+      }
+      var texto = document.createElement("p");
+      texto.textContent = menu;
+      bloque.appendChild(titulo);
+      bloque.appendChild(texto);
+      var datos = card.querySelector(".horas-reserva") || card.querySelector(".btn-reservar");
+      if (datos) card.insertBefore(bloque, datos); else card.appendChild(bloque);
+    }
+    if (card.getAttribute("data-para-llevar") === "1"){
+      var caja = document.createElement("div");
+      caja.className = "llevar-box";
+      var soloLlevar = card.getAttribute("data-solo-llevar") === "1";
+      var horario = (card.getAttribute("data-horario") || "").trim();
+      var fuerte = document.createElement("strong");
+      fuerte.textContent = soloLlevar
+        ? "Comida preparada para llevar" : "También comida para llevar";
+      /* Solo por llamada (data-solo-llamar): el negocio no atiende
+         por WhatsApp, así que su ficha no lleva pedido por WhatsApp,
+         solo su horario y su botón grande de llamar. */
+      var soloLlamar = card.getAttribute("data-solo-llamar") === "1";
+      var nota = document.createElement("p");
+      nota.textContent = soloLlamar
+        ? (horario ? horario + ". " : "") +
+          "Solo pedidos por llamada: este negocio no atiende por " +
+          "WhatsApp. Llama para pedir y paga al recoger."
+        : (horario ? horario + ". " : "") +
+          "Pide por WhatsApp" +
+          (soloLlevar
+            ? " a las " + textoHoras(horasReservaCard(card)) : "") +
+          " con al menos 30 minutos de antelación y paga al recoger.";
+      caja.appendChild(fuerte);
+      caja.appendChild(nota);
+      var datos2 = card.querySelector(".horas-reserva") ||
+        card.querySelector(".btn-reservar") ||
+        card.querySelector(".btn-llamar");
+      if (datos2) card.insertBefore(caja, datos2); else card.appendChild(caja);
+      if (!soloLlamar){
+        var pedir = document.createElement("button");
+        pedir.className = "btn-llevar want-llevar";
+        pedir.type = "button";
+        pedir.textContent = "Pedir comida para llevar";
+        card.appendChild(pedir);
+      }
+    }
+  });
+
+  /* Horas que acepta cada negocio y botones «Reserva hoy»,
+     «Reserva mañana» y «Reserva para otro día» de su ficha: las
+     horas salen de data-horas-reserva y las fechas de hoy/mañana
+     son las de verdad en el momento de abrir la página. */
+  function botonDiaDe(card, fechaIso){
+    var encontrado = null;
+    card.querySelectorAll(".dia-btn").forEach(function(b){
+      if (b.getAttribute("data-fecha") === fechaIso) encontrado = b;
+    });
+    return encontrado;
+  }
+  document.querySelectorAll('.card[data-real="1"]').forEach(function(card){
+    var horas = horasReservaCard(card);
+    var cajaHoras = card.querySelector(".horas-reserva");
+    if (cajaHoras && horas.length){
+      var chips = cajaHoras.querySelector(".horas-chips");
+      if (chips){
+        chips.innerHTML = "";
+        horas.forEach(function(hora){
+          var chip = document.createElement("span");
+          chip.className = "hora-chip";
+          chip.textContent = hora;
+          chips.appendChild(chip);
+        });
+      }
+      var nota = cajaHoras.querySelector("p");
+      if (nota){
+        var soloLlevarNota = card.getAttribute("data-solo-llevar") === "1";
+        nota.textContent = (horas.length === 1
+          ? "Solo puedes " + (soloLlevarNota ? "pedir" : "reservar") + " a esta hora"
+          : "Solo puedes " + (soloLlevarNota ? "pedir" : "reservar") + " a una de estas horas") +
+          ", con al menos 30 minutos de antelación. Tu " +
+          (soloLlevarNota ? "pedido" : "reserva") + " queda " +
+          "pendiente hasta que el negocio te confirme por WhatsApp.";
+      }
+    }
+    /* Cada día de la semana dice las horas que acepta el negocio */
+    if (horas.length > 1){
+      card.querySelectorAll(".dia-btn").forEach(function(b){
+        var small = b.querySelector("small");
+        if (small) small.textContent = small.textContent.replace(
+          /^a las \d{2}:\d{2}/, "a las " + textoHoras(horas));
+      });
+    }
+    var hoyD = new Date();
+    var mananaD = new Date(hoyD); mananaD.setDate(mananaD.getDate() + 1);
+    [["hoy", hoyD], ["manana", mananaD]].forEach(function(par){
+      var btn = card.querySelector(
+        '[data-reserva-cuando="' + par[0] + '"]');
+      if (!btn) return;
+      var small = btn.querySelector("small");
+      var fechaIso = fechaIsoDe(par[1]);
+      var diaBtn = botonDiaDe(card, fechaIso);
+      var horaLibre = diaBtn ? primeraHoraDia(fechaIso, horas) : "";
+      if (!diaBtn){
+        btn.classList.add("sin-hora");
+        var soloLlevarBtn = card.getAttribute("data-solo-llevar") === "1";
+        if (small) small.textContent = soloLlevarBtn
+          ? (par[0] === "hoy" ? "sin pedidos hoy" : "sin pedidos mañana")
+          : (par[0] === "hoy"
+            ? "sin mesa publicada hoy" : "sin mesa publicada mañana");
+      } else if (!horaLibre){
+        btn.classList.add("sin-hora");
+        var ultima = fechaHoraMesa(fechaIso, horas[horas.length - 1]);
+        if (small) small.textContent = "a las " + textoHoras(horas) +
+          (ultima && ultima.getTime() <= Date.now()
+            ? " · esa hora ya ha pasado"
+            : " · demasiado pronto: mínimo 30 min");
+      } else if (small){
+        small.textContent = (par[0] === "hoy" ? "hoy, " : "mañana, ") +
+          diaTextoDe(par[1]) + " · a las " + horaLibre;
+      }
+    });
+    var btnOtro = card.querySelector('[data-reserva-cuando="otro"]');
+    if (btnOtro){
+      var otrosDias = Array.prototype.slice
+        .call(card.querySelectorAll(".dia-btn"))
+        .filter(function(b){
+          return (b.getAttribute("data-fecha") || "") > fechaIsoDe(mananaD);
+        }).length;
+      var smallOtro = btnOtro.querySelector("small");
+      if (!otrosDias) btnOtro.classList.add("sin-hora");
+      if (smallOtro) smallOtro.textContent = otrosDias
+        ? "Elige entre " + otrosDias +
+          (otrosDias === 1 ? " día" : " días") +
+          (card.getAttribute("data-solo-llevar") === "1"
+            ? " para pedir esta semana" : " con mesa esta semana")
+        : "sin más días publicados esta semana";
+    }
+  });
+
+  /* Panel de la semana: «Reservar» lo abre entero y «Reserva para
+     otro día» lo abre sin hoy ni mañana. Solo una tarjeta abierta
+     cada vez. */
+  function restauraPanel(panel){
+    if (!panel) return;
+    panel.querySelectorAll(".dia-btn").forEach(function(b){
+      if (b.getAttribute("data-oculto-otro") === "1"){
+        b.removeAttribute("data-oculto-otro");
+        b.hidden = false;
+      }
+    });
+    var titulo = panel.querySelector(".dias-titulo");
+    var ayuda = panel.querySelector(".dias-ayuda");
+    if (titulo && titulo.getAttribute("data-original")){
+      titulo.textContent = titulo.getAttribute("data-original");
+    }
+    if (ayuda && ayuda.getAttribute("data-original")){
+      ayuda.textContent = ayuda.getAttribute("data-original");
+    }
+  }
+  function cierraPaneles(){
+    document.querySelectorAll(".btn-reservar").forEach(function(otro){
+      var otroPanel = document.getElementById(otro.getAttribute("aria-controls"));
+      if (otroPanel) otroPanel.hidden = true;
+      restauraPanel(otroPanel);
+      otro.setAttribute("aria-expanded", "false");
+      var otraCard = otro.closest(".card");
+      otro.querySelector("small").textContent =
+        otraCard && otraCard.getAttribute("data-solo-llevar") === "1"
+          ? "Ver los días para pedir esta semana: jueves a domingo"
+          : "Ver las mesas libres de toda la semana";
+    });
+  }
+  function abrePanelSemana(card, soloOtroDia){
+    var btn = card.querySelector(".btn-reservar");
+    var panel = btn && document.getElementById(btn.getAttribute("aria-controls"));
+    if (!btn || !panel) return null;
+    cierraPaneles();
+    if (soloOtroDia){
+      var hoyD = new Date();
+      var mananaD = new Date(hoyD); mananaD.setDate(mananaD.getDate() + 1);
+      var limite = fechaIsoDe(mananaD);
+      panel.querySelectorAll(".dia-btn").forEach(function(b){
+        if (!b.hidden && (b.getAttribute("data-fecha") || "") <= limite){
+          b.setAttribute("data-oculto-otro", "1");
+          b.hidden = true;
+        }
+      });
+      var titulo = panel.querySelector(".dias-titulo");
+      var ayuda = panel.querySelector(".dias-ayuda");
+      if (titulo){
+        if (!titulo.getAttribute("data-original")){
+          titulo.setAttribute("data-original", titulo.textContent);
+        }
+        titulo.textContent =
+          card.getAttribute("data-solo-llevar") === "1"
+            ? "Pedir para otro día: elige el día"
+            : "Reserva para otro día: elige el día";
+      }
+      if (ayuda){
+        if (!ayuda.getAttribute("data-original")){
+          ayuda.setAttribute("data-original", ayuda.textContent);
+        }
+        ayuda.textContent =
+          card.getAttribute("data-solo-llevar") === "1"
+            ? "Estos son los días para pedir después de mañana. " +
+              "Solo a las horas que acepta este negocio y con al menos 30 " +
+              "minutos de antelación. El pedido queda pendiente hasta que " +
+              "el negocio te confirme por WhatsApp."
+            : "Estos son los días con mesa después de mañana. " +
+              "Solo a las horas que acepta este negocio y con al menos 30 " +
+              "minutos de antelación. La reserva queda pendiente hasta que " +
+              "el negocio te confirme por WhatsApp.";
+      }
+    }
+    panel.hidden = false;
+    btn.setAttribute("aria-expanded", "true");
+    btn.querySelector("small").textContent =
+      card.getAttribute("data-solo-llevar") === "1"
+        ? "Ocultar los días para pedir"
+        : "Ocultar las mesas de la semana";
+    return panel;
+  }
+  document.querySelectorAll(".btn-reservar").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var panel = document.getElementById(btn.getAttribute("aria-controls"));
+      var abrir = panel.hidden;
+      cierraPaneles();
+      if (abrir) abrePanelSemana(btn.closest(".card"), false);
+    });
+  });
+
+  /* El formulario solo aparece cuando el cliente elige sitio y día */
+  var negocioElegido = null;
+  var seccionPedir = document.getElementById("pedir");
+  function pintaNegocio(){
+    var recoger = negocioElegido && negocioElegido.modo === "recoger";
+    var soloLlevar = !!(negocioElegido && negocioElegido.soloLlevar);
+    document.getElementById("campoPedido").hidden = !recoger;
+    /* Solo para llevar: la hora de recogida es una de las que acepta
+       el negocio (radios), no una hora libre. */
+    document.getElementById("campoHoraRecogida").hidden = !recoger || soloLlevar;
+    document.getElementById("campoHoraReserva").hidden =
+      !negocioElegido || (!!recoger && !soloLlevar);
+    document.getElementById("campoPersonas").hidden = !!recoger;
+    if (!negocioElegido){
+      document.getElementById("negocioHoras").hidden = true;
+      seccionPedir.hidden = true;
+      return;
+    }
+    document.getElementById("pedirTitulo").textContent = recoger
+      ? "Tu pedido para llevar" : "Tu reserva";
+    document.getElementById("pedirIntro").textContent = recoger
+      ? "Escribe tu nombre, tu teléfono y qué quieres pedir, con al menos 30 minutos de antelación. Después toca el botón verde y se abrirá WhatsApp para enviar el pedido. Queda pendiente hasta que el negocio te confirme por WhatsApp. Pagas al recoger."
+      : "Escribe tu nombre y tu teléfono. Solo puedes reservar a las horas que acepta este negocio, con al menos 30 minutos de antelación. Después toca el botón verde y se abrirá WhatsApp para enviar la reserva: queda pendiente hasta que el negocio te confirme por WhatsApp.";
+    document.getElementById("submitTexto").textContent = recoger
+      ? "Pedir comida para llevar por WhatsApp" : "Enviar reserva por WhatsApp";
+    document.getElementById("negocioElegidoTexto").textContent =
+      (recoger ? "Pidiendo para llevar en " : "Reservando en ") + negocioElegido.nombre +
+      " (" + negocioElegido.zona + "), " + (negocioElegido.diaTexto || "hoy") +
+      (recoger && !soloLlevar ? "" : " a las " + negocioElegido.hora) +
+      (negocioElegido.oferta ? ". Oferta: " + negocioElegido.oferta : "");
+    var horasEl = document.getElementById("negocioHoras");
+    if ((!recoger || soloLlevar) && negocioElegido.horasReserva.length){
+      horasEl.textContent = "Horas en las que este negocio acepta " +
+        (soloLlevar ? "pedidos" : "reservas") + ": " +
+        textoHoras(negocioElegido.horasReserva) +
+        ". No se puede " + (soloLlevar ? "pedir" : "reservar") + " a otra hora.";
+      horasEl.hidden = false;
+    } else {
+      horasEl.textContent = "";
+      horasEl.hidden = true;
+    }
+    /* Hora de reserva (o de recogida, si es solo para llevar): solo
+       las horas que dice el negocio, sin campo libre. Las que ya
+       están a menos de 30 minutos salen desactivadas para ese día. */
+    if (!recoger || soloLlevar){
+      document.getElementById("horaReservaLabel").textContent = soloLlevar
+        ? "Hora de recogida" : "Hora de reserva";
+      var opciones = document.getElementById("horasReservaOpciones");
+      opciones.innerHTML = "";
+      negocioElegido.horasReserva.forEach(function(hora){
+        var etiqueta = document.createElement("label");
+        etiqueta.className = "hora-opcion";
+        var radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "horaReserva";
+        radio.value = hora;
+        radio.setAttribute("aria-label",
+          (soloLlevar ? "Recoger a las " : "Reservar a las ") + hora);
+        radio.checked = hora === negocioElegido.hora;
+        radio.disabled = esDemasiadoPronto(
+          fechaHoraMesa(negocioElegido.fechaIso, hora));
+        radio.addEventListener("change", function(){
+          if (!radio.checked || !negocioElegido) return;
+          negocioElegido.hora = hora;
+          document.getElementById("formError").hidden = true;
+          pintaNegocio();
+          actualizaPreview();
+        });
+        etiqueta.appendChild(radio);
+        etiqueta.appendChild(document.createTextNode(hora));
+        opciones.appendChild(etiqueta);
+      });
+      document.getElementById("horaReservaHint").textContent =
+        "Este negocio solo acepta " + (soloLlevar ? "pedidos" : "reservas") +
+        " a las " + textoHoras(negocioElegido.horasReserva) +
+        ", con al menos 30 minutos de antelación. " +
+        (soloLlevar ? "El pedido" : "La reserva") + " queda " +
+        "pendiente hasta que el negocio te confirme por WhatsApp.";
+    }
+    document.getElementById("negocioDireccion").textContent = negocioElegido.direccion
+      ? (recoger ? "Dónde recoger: " : "Dónde ir: ") + negocioElegido.direccion : "";
+    var menuEl = document.getElementById("negocioMenu");
+    if (negocioElegido.menu){
+      menuEl.textContent = "Menú del día que has visto: " + negocioElegido.menu +
+        (negocioElegido.menuPrecio ? " · " + negocioElegido.menuPrecio : "");
+      menuEl.hidden = false;
+    } else {
+      menuEl.textContent = "";
+      menuEl.hidden = true;
+    }
+    seccionPedir.hidden = false;
+  }
+  document.getElementById("quitarNegocio").addEventListener("click", function(){
+    negocioElegido = null;
+    pintaNegocio();
+    actualizaPreview();
+    seccionMesas.scrollIntoView({behavior:"smooth"});
+  });
+  function elegirNegocio(card, modo, boton, horaElegida){
+    if (!card || card.getAttribute("data-real") !== "1") return;
+    /* Solo por llamada: nunca se abre el formulario de WhatsApp */
+    if (card.getAttribute("data-solo-llamar") === "1") return;
+    if (modo === "recoger" && card.getAttribute("data-para-llevar") !== "1") return;
+    personas = parseInt(card.getAttribute("data-personas"), 10) || 2;
+    pintaPersonas();
+    var horas = horasReservaCard(card);
+    var fechaIso = (boton && boton.getAttribute("data-fecha")) || "";
+    /* La hora solo puede ser una de las que acepta el negocio */
+    var hora = horas.indexOf(horaElegida) !== -1 ? horaElegida
+      : (primeraHoraDia(fechaIso, horas) || horas[0] || "");
+    negocioElegido = {
+      nombre: card.getAttribute("data-negocio"),
+      zona: card.getAttribute("data-zone"),
+      hora: hora,
+      horasReserva: horas,
+      oferta: card.getAttribute("data-oferta") || "",
+      direccion: card.getAttribute("data-direccion") || "",
+      fechaIso: fechaIso,
+      diaTexto: (boton && boton.getAttribute("data-dia")) || "hoy",
+      menu: (card.getAttribute("data-menu") || "").trim(),
+      menuPrecio: (card.getAttribute("data-menu-precio") || "").trim(),
+      paraLlevar: card.getAttribute("data-para-llevar") === "1",
+      soloLlevar: card.getAttribute("data-solo-llevar") === "1",
+      /* El WhatsApp va al número del negocio de la ficha; si no tiene
+         número propio, su ficha lleva el de Mesas Libres Hoy. */
+      whatsapp: (card.getAttribute("data-telefono") || "").replace(/\D/g, ""),
+      modo: modo,
+      dias: Array.prototype.slice.call(card.querySelectorAll(".dia-btn"))
+        .map(function(b){
+          return {
+            fecha: b.getAttribute("data-fecha") || "",
+            dia: b.getAttribute("data-dia") || "",
+            hora: horas[0] || "",
+            boton: b
+          };
+        })
+    };
+    pintaNegocio();
+    if (modo === "recoger" && !negocioElegido.soloLlevar) preparaHoraRecogida();
+    actualizaPreview();
+    seccionPedir.scrollIntoView({behavior:"smooth"});
+  }
+  /* Aviso en la propia ficha cuando ese día no se puede reservar
+     (sin mesa publicada, hora pasada o a menos de 30 minutos):
+     explica por qué y ofrece la primera hora que acepta el
+     negocio que aún se puede reservar, para tocarla directamente. */
+  function diasDeCard(card){
+    return Array.prototype.slice.call(card.querySelectorAll(".dia-btn"))
+      .map(function(b){
+        return {
+          fecha: b.getAttribute("data-fecha") || "",
+          dia: b.getAttribute("data-dia") || "",
+          boton: b
+        };
+      });
+  }
+  function muestraAvisoReserva(card, textoBase){
+    var aviso = card.querySelector(".aviso-30-reserva");
+    if (!aviso){
+      aviso = document.createElement("div");
+      aviso.className = "aviso-30 aviso-30-reserva";
+      aviso.setAttribute("role", "alert");
+      var rapida = card.querySelector(".reserva-rapida");
+      if (rapida) rapida.after(aviso); else card.appendChild(aviso);
+    }
+    var horas = horasReservaCard(card);
+    var primera = primeraMesaDisponible(diasDeCard(card), horas);
+    var nombre = card.getAttribute("data-negocio") || "este negocio";
+    var soloLlevar = card.getAttribute("data-solo-llevar") === "1";
+    aviso.innerHTML = "";
+    var span = document.createElement("span");
+    if (primera){
+      var diaPrimera = /^(hoy|mañana),/.test(primera.dia)
+        ? primera.dia : "el " + primera.dia;
+      span.textContent = textoBase + " La primera hora disponible en " +
+        nombre + " es " + diaPrimera + " a las " + primera.hora +
+        ". " + (soloLlevar ? "El pedido" : "La reserva") +
+        " quedará pendiente hasta que el negocio te confirme por WhatsApp.";
+      aviso.appendChild(span);
+      var botonPrimera = document.createElement("button");
+      botonPrimera.type = "button";
+      botonPrimera.textContent = (soloLlevar ? "Pedir " : "Reservar ") +
+        diaPrimera + " a las " + primera.hora;
+      botonPrimera.addEventListener("click", function(){
+        aviso.hidden = true;
+        elegirNegocio(card, soloLlevar ? "recoger" : "reserva",
+          primera.boton, primera.hora);
+      });
+      aviso.appendChild(botonPrimera);
+      var botonOtro = document.createElement("button");
+      botonOtro.type = "button";
+      botonOtro.textContent = soloLlevar
+        ? "Pedir para otro día" : "Reserva para otro día";
+      botonOtro.addEventListener("click", function(){
+        aviso.hidden = true;
+        reservaParaOtroDia(card);
+      });
+      aviso.appendChild(botonOtro);
+    } else {
+      span.textContent = textoBase + " Ahora mismo no queda ninguna " +
+        "hora disponible esta semana en " + nombre + " a las horas " +
+        "que acepta (" + textoHoras(horas) + ").";
+      aviso.appendChild(span);
+    }
+    aviso.hidden = false;
+    aviso.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+  function reservaParaOtroDia(card){
+    var hoyD = new Date();
+    var mananaD = new Date(hoyD); mananaD.setDate(mananaD.getDate() + 1);
+    var limite = fechaIsoDe(mananaD);
+    var hayOtro = diasDeCard(card).some(function(d){
+      return d.fecha > limite && !d.boton.hidden;
+    });
+    if (!hayOtro){
+      muestraAvisoReserva(card,
+        (card.getAttribute("data-solo-llevar") === "1"
+          ? "No quedan otros días para pedir esta semana en "
+          : "No quedan otros días con mesa publicada esta semana en ") +
+        (card.getAttribute("data-negocio") || "este negocio") +
+        " después de mañana.");
+      return;
+    }
+    var panel = abrePanelSemana(card, true);
+    if (panel) panel.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  /* «Reserva hoy» y «Reserva mañana»: solo si ese día hay mesa
+     publicada y alguna hora que acepta el negocio está a 30
+     minutos o más. Si no, aviso claro en la ficha. */
+  function reservaHoyOManana(card, cuando){
+    var fechaD = new Date();
+    if (cuando === "manana") fechaD.setDate(fechaD.getDate() + 1);
+    var fechaIso = fechaIsoDe(fechaD);
+    var horas = horasReservaCard(card);
+    var nombre = card.getAttribute("data-negocio") || "este negocio";
+    var etiqueta = cuando === "hoy" ? "Hoy" : "Mañana";
+    var soloLlevar = card.getAttribute("data-solo-llevar") === "1";
+    var diaBtn = botonDiaDe(card, fechaIso);
+    if (!diaBtn){
+      muestraAvisoReserva(card, etiqueta + ", " + diaTextoDe(fechaD) +
+        (soloLlevar ? ", no hay pedidos en " : ", no hay mesa publicada en ") +
+        nombre + ". Este negocio solo acepta " +
+        (soloLlevar ? "pedidos" : "reservas") +
+        " a las " + textoHoras(horas) + ".");
+      return;
+    }
+    var horaLibre = primeraHoraDia(fechaIso, horas);
+    if (!horaLibre){
+      var ultima = fechaHoraMesa(fechaIso, horas[horas.length - 1]);
+      muestraAvisoReserva(card, (ultima && ultima.getTime() <= Date.now()
+        ? etiqueta + " ya ha pasado la hora que acepta " + nombre +
+          " (" + textoHoras(horas) + ")."
+        : "Demasiado pronto para " + etiqueta.toLowerCase() + ": la hora " +
+          "que acepta " + nombre + " (" + textoHoras(horas) + ") está a " +
+          "menos de 30 minutos y hay que " +
+          (soloLlevar ? "pedir" : "reservar") + " con al menos 30 " +
+          "minutos de antelación para que el negocio pueda ver tu " +
+          "WhatsApp y confirmarte."));
+      return;
+    }
+    var aviso = card.querySelector(".aviso-30-reserva");
+    if (aviso) aviso.hidden = true;
+    elegirNegocio(card, soloLlevar ? "recoger" : "reserva", diaBtn, horaLibre);
+  }
+  document.querySelectorAll("[data-reserva-cuando]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var card = btn.closest(".card");
+      var cuando = btn.getAttribute("data-reserva-cuando");
+      if (cuando === "otro") reservaParaOtroDia(card);
+      else reservaHoyOManana(card, cuando);
+    });
+  });
+  document.querySelectorAll(".want").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var card = btn.closest(".card");
+      var horas = horasReservaCard(card);
+      var horaLibre = primeraHoraDia(btn.getAttribute("data-fecha"), horas);
+      var soloLlevar = card.getAttribute("data-solo-llevar") === "1";
+      if (!horaLibre){
+        var ultima = fechaHoraMesa(btn.getAttribute("data-fecha"),
+          horas[horas.length - 1]);
+        muestraAvisoReserva(card, (ultima && ultima.getTime() <= Date.now()
+          ? "Esa hora ya ha pasado."
+          : "Demasiado pronto: " +
+            (soloLlevar ? "ese pedido está" : "esa mesa está") +
+            " a menos de 30 minutos. Hay que " +
+            (soloLlevar ? "pedir" : "reservar") +
+            " con al menos 30 minutos de antelación " +
+            "para que el negocio pueda ver tu WhatsApp y confirmarte."));
+        return;
+      }
+      elegirNegocio(card, soloLlevar ? "recoger" : "reserva", btn, horaLibre);
+    });
+  });
+  document.querySelectorAll(".want-llevar").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var card = btn.closest(".card");
+      if (card.getAttribute("data-solo-llevar") === "1"){
+        var primera = primeraMesaDisponible(
+          diasDeCard(card), horasReservaCard(card));
+        if (!primera){
+          muestraAvisoReserva(card,
+            "Ahora mismo no queda ninguna hora disponible esta semana en " +
+            (card.getAttribute("data-negocio") || "este negocio") + ".");
+          return;
+        }
+        elegirNegocio(card, "recoger", primera.boton, primera.hora);
+        return;
+      }
+      elegirNegocio(card, "recoger", btn);
+    });
+  });
+
+  /* Vista previa + envío por WhatsApp */
+  var tel = document.getElementById("telefono");
+  var nombreInput = document.getElementById("nombre");
+  var preview = document.getElementById("preview");
+  var previewText = document.getElementById("previewText");
+  var formError = document.getElementById("formError");
+
+  /* Enlace de ubicación del negocio para el mensaje de WhatsApp:
+     al tocarlo se abre Google Maps con el negocio y su dirección. */
+  function enlaceUbicacion(){
+    if (!negocioElegido) return "";
+    var consulta = [negocioElegido.nombre, negocioElegido.direccion || negocioElegido.zona]
+      .filter(Boolean).join(", ");
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(consulta);
+  }
+
+  function mensaje(){
+    if (!negocioElegido) return "";
+    var p = personas >= 12 ? "12 o más personas" :
+      personas + (personas === 1 ? " persona" : " personas");
+    var nombre = nombreInput.value.trim();
+    var texto;
+    if (negocioElegido.modo === "recoger"){
+      var pedido = document.getElementById("pedido").value.trim();
+      var horaRecogida = negocioElegido.soloLlevar
+        ? negocioElegido.hora
+        : document.getElementById("horaRecogida").value;
+      texto = "Hola, vengo de Mesas Libres Hoy" + (nombre ? ". Soy " + nombre : "") +
+        ". Quiero pedir comida para llevar en " + negocioElegido.nombre +
+        " (" + negocioElegido.zona + ") para " + (negocioElegido.diaTexto || "hoy") +
+        (horaRecogida ? ", recogeré a las " + horaRecogida : "") +
+        (pedido ? ". Quiero pedir: " + pedido : "") +
+        (negocioElegido.oferta ? ". He visto vuestra oferta: " + negocioElegido.oferta : "") +
+        (negocioElegido.direccion ? ". Dónde recoger: " + negocioElegido.direccion + "." : "") +
+        "\nUbicación: " + enlaceUbicacion() +
+        (tel.value.trim() ? "\nMi teléfono es " + tel.value.trim() + "." : "") +
+        "\nPago al recoger. ¿Me confirmáis el pedido? Gracias.";
+    } else {
+      texto = "Hola, vengo de Mesas Libres Hoy" + (nombre ? ". Soy " + nombre : "") +
+        ". Quiero reservar una mesa en " + negocioElegido.nombre +
+        " (" + negocioElegido.zona + ") para " + (negocioElegido.diaTexto || "hoy") +
+        " a las " + negocioElegido.hora +
+        " (hora que aceptáis para reservar: " +
+        textoHoras(negocioElegido.horasReserva) + ")" +
+        ", somos " + p +
+        (negocioElegido.oferta ? ". He visto vuestra oferta: " + negocioElegido.oferta : "") +
+        (negocioElegido.direccion ? ". Dónde ir: " + negocioElegido.direccion + "." : "") +
+        "\nUbicación: " + enlaceUbicacion() +
+        (tel.value.trim() ? "\nMi teléfono es " + tel.value.trim() + "." : "") +
+        "\n¿Me confirmáis la mesa? Gracias.";
+    }
+    /* El menú del día que ha visto el cliente va al final, solo si el negocio lo ofrece */
+    if (negocioElegido.menu){
+      texto += "\nMenú del día que he visto: " + negocioElegido.menu +
+        (negocioElegido.menuPrecio ? " (" + negocioElegido.menuPrecio + ")" : "");
+    }
+    /* Que quede claro que no está confirmado hasta que responda el negocio */
+    texto += "\n" + TEXTO_PENDIENTE;
+    return texto;
+  }
+  function actualizaPreview(){
+    if (negocioElegido && (tel.value.trim() || nombreInput.value.trim())){
+      preview.hidden = false;
+      previewText.textContent = mensaje();
+    } else {
+      preview.hidden = true;
+    }
+  }
+  document.getElementById("pedido").addEventListener("input", function(){
+    formError.hidden = true; actualizaPreview();
+  });
+
+  /* Hora de recogida: mínimo 30 minutos. Si el cliente elige una hora
+     más cercana, aviso claro y primera hora disponible, con botón
+     para usarla directamente. */
+  var horaInput = document.getElementById("horaRecogida");
+  function horaElegida(){
+    if (!horaInput.value) return null;
+    var partes = horaInput.value.split(":");
+    var d = new Date();
+    d.setHours(parseInt(partes[0], 10), parseInt(partes[1], 10), 0, 0);
+    return d;
+  }
+  function actualizaAvisoHora(){
+    var primera = primeraHoraDisponible();
+    var esManana = primera.toDateString() !== new Date().toDateString();
+    document.getElementById("horaRecogidaHint").textContent = esManana
+      ? "Con al menos 30 minutos de antelación, para que el negocio pueda " +
+        "ver tu WhatsApp y confirmarte. Hoy ya no da tiempo: la primera " +
+        "hora disponible sería mañana a las " + formatoHora(primera) + "."
+      : "¿A qué hora pasarás a recogerlo? Con al menos 30 minutos de " +
+        "antelación, para que el negocio pueda ver tu WhatsApp y " +
+        "confirmarte. La primera hora disponible ahora mismo es las " +
+        formatoHora(primera) + ".";
+    horaInput.min = esManana ? "" : formatoHora(primera);
+    var elegida = horaElegida();
+    var aviso = document.getElementById("avisoHora");
+    if (!elegida || !esDemasiadoPronto(elegida)){
+      aviso.hidden = true;
+      return !!elegida;
+    }
+    document.getElementById("avisoHoraTexto").textContent =
+      "Demasiado pronto: hay que pedir con al menos 30 minutos de " +
+      "antelación para que el negocio pueda ver tu WhatsApp y confirmarte. " +
+      (esManana
+        ? "Hoy ya no da tiempo; la primera hora disponible sería mañana a las " +
+          formatoHora(primera) + "."
+        : "La primera hora disponible es las " + formatoHora(primera) + ".");
+    var botonUsar = document.getElementById("usarPrimeraHora");
+    botonUsar.hidden = esManana;
+    if (!esManana) botonUsar.textContent = "Usar las " + formatoHora(primera);
+    aviso.hidden = false;
+    return false;
+  }
+  function preparaHoraRecogida(){
+    var primera = primeraHoraDisponible();
+    var esManana = primera.toDateString() !== new Date().toDateString();
+    var elegida = horaElegida();
+    if (!esManana && (!elegida || esDemasiadoPronto(elegida))){
+      horaInput.value = formatoHora(primera);
+    }
+    actualizaAvisoHora();
+  }
+  ["input", "change"].forEach(function(evento){
+    horaInput.addEventListener(evento, function(){
+      formError.hidden = true;
+      actualizaAvisoHora();
+      actualizaPreview();
+    });
+  });
+  document.getElementById("usarPrimeraHora").addEventListener("click", function(){
+    horaInput.value = formatoHora(primeraHoraDisponible());
+    formError.hidden = true;
+    actualizaAvisoHora();
+    actualizaPreview();
+  });
+  tel.addEventListener("input", function(){ formError.hidden = true; actualizaPreview(); });
+  nombreInput.addEventListener("input", function(){ formError.hidden = true; actualizaPreview(); });
+
+  document.getElementById("bookForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if (!negocioElegido){
+      formError.textContent = "Toca primero «Reserva hoy», «Reserva mañana» o «Reserva para otro día» en un sitio.";
+      formError.hidden = false;
+      seccionMesas.scrollIntoView({behavior:"smooth"});
+      return;
+    }
+    /* Mínimo 30 minutos también al enviar: el cliente puede haberse
+       quedado un rato en el formulario y la hora quedarse corta. */
+    if (negocioElegido.modo === "reserva"){
+      /* Solo a una hora que acepta el negocio, nunca a otra */
+      if (negocioElegido.horasReserva.indexOf(negocioElegido.hora) === -1){
+        formError.textContent = "Este negocio solo acepta reservas a las " +
+          textoHoras(negocioElegido.horasReserva) +
+          ". Elige una de esas horas, por favor.";
+        formError.hidden = false;
+        formError.scrollIntoView({behavior:"smooth", block:"nearest"});
+        return;
+      }
+      var cuandoMesa = fechaHoraMesa(negocioElegido.fechaIso, negocioElegido.hora);
+      if (esDemasiadoPronto(cuandoMesa)){
+        var primeraMesa = primeraMesaDisponible(
+          negocioElegido.dias || [], negocioElegido.horasReserva);
+        formError.textContent = "Demasiado pronto: hay que reservar con al " +
+          "menos 30 minutos de antelación para que el negocio pueda ver tu " +
+          "WhatsApp y confirmarte." + (primeraMesa
+            ? " La primera hora disponible en " + negocioElegido.nombre + " es " +
+              (/^(hoy|mañana),/.test(primeraMesa.dia)
+                ? primeraMesa.dia : "el " + primeraMesa.dia) +
+              " a las " + primeraMesa.hora +
+              ". Toca «Volver a los sitios» y elige «Reserva mañana» " +
+              "o «Reserva para otro día»."
+            : " Ahora mismo no queda ninguna hora disponible esta semana en " +
+              negocioElegido.nombre + ".");
+        formError.hidden = false;
+        formError.scrollIntoView({behavior:"smooth", block:"nearest"});
+        return;
+      }
+    }
+    if (negocioElegido.modo === "recoger" && negocioElegido.soloLlevar){
+      if (negocioElegido.horasReserva.indexOf(negocioElegido.hora) === -1){
+        formError.textContent = "Este negocio solo acepta pedidos a las " +
+          textoHoras(negocioElegido.horasReserva) +
+          ". Elige una de esas horas, por favor.";
+        formError.hidden = false;
+        formError.scrollIntoView({behavior:"smooth", block:"nearest"});
+        return;
+      }
+      var cuandoPedido = fechaHoraMesa(
+        negocioElegido.fechaIso, negocioElegido.hora);
+      if (esDemasiadoPronto(cuandoPedido)){
+        var primeraPedido = primeraMesaDisponible(
+          negocioElegido.dias || [], negocioElegido.horasReserva);
+        formError.textContent = "Demasiado pronto: hay que pedir con al " +
+          "menos 30 minutos de antelación para que el negocio pueda ver tu " +
+          "WhatsApp y confirmarte." + (primeraPedido
+            ? " La primera hora disponible en " + negocioElegido.nombre + " es " +
+              (/^(hoy|mañana),/.test(primeraPedido.dia)
+                ? primeraPedido.dia : "el " + primeraPedido.dia) +
+              " a las " + primeraPedido.hora +
+              ". Toca «Volver a los sitios» y elige «Pedir mañana» " +
+              "o «Pedir para otro día»."
+            : " Ahora mismo no queda ninguna hora disponible esta semana en " +
+              negocioElegido.nombre + ".");
+        formError.hidden = false;
+        formError.scrollIntoView({behavior:"smooth", block:"nearest"});
+        return;
+      }
+    }
+    if (negocioElegido.modo === "recoger" && !negocioElegido.soloLlevar &&
+        horaInput.value && !actualizaAvisoHora()){
+      var primeraRecogida = primeraHoraDisponible();
+      var mananaRecogida =
+        primeraRecogida.toDateString() !== new Date().toDateString();
+      formError.textContent = "Demasiado pronto: hay que pedir con al menos " +
+        "30 minutos de antelación para que el negocio pueda ver tu WhatsApp " +
+        "y confirmarte. " + (mananaRecogida
+          ? "Hoy ya no da tiempo; la primera hora disponible sería mañana a las " +
+            formatoHora(primeraRecogida) + "."
+          : "La primera hora disponible es las " +
+            formatoHora(primeraRecogida) + ".");
+      formError.hidden = false;
+      horaInput.focus();
+      return;
+    }
+    if (nombreInput.value.trim().length < 2){
+      formError.textContent = "Escribe tu nombre, por favor.";
+      formError.hidden = false;
+      nombreInput.focus();
+      return;
+    }
+    if (negocioElegido.modo === "recoger" && document.getElementById("pedido").value.trim().length < 2){
+      formError.textContent = "Escribe qué quieres pedir, por favor.";
+      formError.hidden = false;
+      document.getElementById("pedido").focus();
+      return;
+    }
+    if (negocioElegido.modo === "recoger" && !negocioElegido.soloLlevar &&
+        !document.getElementById("horaRecogida").value){
+      formError.textContent = "Elige la hora de recogida, por favor.";
+      formError.hidden = false;
+      document.getElementById("horaRecogida").focus();
+      return;
+    }
+    var limpio = tel.value.replace(/[\s.-]/g, "").replace(/^\+34/, "");
+    if (!/^[6789]\d{8}$/.test(limpio)){
+      formError.textContent = "Revisa tu teléfono: tiene que tener 9 cifras.";
+      formError.hidden = false;
+      tel.focus();
+      return;
+    }
+    formError.hidden = true;
+    window.open("https://wa.me/" + (negocioElegido.whatsapp || WA) +
+      "?text=" + encodeURIComponent(mensaje()), "_blank");
+  });
+
+
+  /* ---------- Estados que caducan + frescura ----------
+     Cada mesa caduca al pasar su día y su hora: los días pasados
+     desaparecen solos, sin «todo el día» por defecto. La ficha dice
+     cuándo se confirmó el negocio por última vez. */
+  var ahora = new Date();
+  function fechaLocal(d){
+    return d.getFullYear() + "-" +
+      String(d.getMonth() + 1).padStart(2, "0") + "-" +
+      String(d.getDate()).padStart(2, "0");
+  }
+  var hoyIso = fechaLocal(ahora);
+  function diasVisibles(card){
+    return Array.prototype.slice.call(card.querySelectorAll(".dia-btn"))
+      .filter(function(b){ return !b.hidden; });
+  }
+  document.querySelectorAll('.card[data-real="1"]').forEach(function(card){
+    var horasCard = horasReservaCard(card);
+    var hora = horasCard[horasCard.length - 1] || "23:59";
+    card.querySelectorAll(".dia-btn").forEach(function(btn){
+      var fechaBtn = btn.getAttribute("data-fecha") || "";
+      var caduca = new Date(fechaBtn + "T" + hora + ":00");
+      if (isNaN(caduca) || caduca <= ahora){ btn.hidden = true; return; }
+      /* «Hoy» siempre es hoy de verdad, no el día en que se publicó */
+      var diaTexto = (btn.getAttribute("data-dia") || "")
+        .replace(/^(hoy|mañana),\s*/, "");
+      var esHoy = fechaBtn === hoyIso;
+      var dManana = new Date(ahora); dManana.setDate(dManana.getDate() + 1);
+      var mananaIso = fechaLocal(dManana);
+      btn.setAttribute("data-dia", esHoy ? "hoy, " + diaTexto
+        : fechaBtn === mananaIso ? "mañana, " + diaTexto : diaTexto);
+      var smalls = btn.querySelectorAll("small");
+      btn.childNodes[0].textContent =
+        card.getAttribute("data-solo-llevar") === "1"
+          ? (esHoy ? "Pedir hoy, " : "Pedir el ") + diaTexto
+          : (esHoy ? "Reservar hoy, " : "Reservar el ") + diaTexto;
+      /* A menos de 30 minutos ya no se puede reservar: el botón se
+         queda visible para explicar por qué y cuál es la primera
+         hora disponible al tocarlo. */
+      var demasiadoPronto = !primeraHoraDia(fechaBtn, horasCard);
+      if (demasiadoPronto){
+        btn.classList.add("dia-pronto");
+        btn.setAttribute("aria-disabled", "true");
+      }
+      if (smalls.length) smalls[0].textContent += demasiadoPronto
+        ? " · demasiado pronto: mínimo 30 min de antelación"
+        : (esHoy ? " · caduca hoy a las " + hora : "");
+    });
+
+    /* Frescura: confirmado hoy / ayer / el día que sea */
+    var actualizado = card.getAttribute("data-actualizado") || "";
+    if (actualizado){
+      var badge = document.createElement("span");
+      badge.className = "frescura";
+      var ayer = new Date(ahora); ayer.setDate(ayer.getDate() - 1);
+      if (actualizado === hoyIso){
+        badge.textContent = "✓ Confirmado hoy · se revisa a diario";
+      } else if (actualizado === fechaLocal(ayer)){
+        badge.textContent = "✓ Confirmado ayer · se revisa a diario";
+      } else {
+        var f = new Date(actualizado + "T12:00:00");
+        badge.textContent = "✓ Confirmado el " +
+          f.toLocaleDateString("es-ES", {day:"numeric", month:"long"}) +
+          " · se revisa a diario";
+      }
+      var zona = card.querySelector(".zone");
+      if (zona) zona.after(badge);
+    }
+
+    /* Ficha mínima que convierte: una línea con lo esencial. La de
+       solo por llamada no la lleva: su caja de comida para llevar ya
+       dice el horario y que solo atiende llamadas, y no tiene días
+       ni horas de pedido por WhatsApp que resumir. */
+    if (card.getAttribute("data-solo-llamar") !== "1"){
+    var visibles = diasVisibles(card);
+    var resumen = document.createElement("div");
+    resumen.className = "resumen-ficha";
+    var botonReservar = card.querySelector(".btn-reservar");
+    var soloLlevarResumen = card.getAttribute("data-solo-llevar") === "1";
+    if (visibles.length && soloLlevarResumen){
+      resumen.textContent = "Comida preparada para llevar · " +
+        visibles.length + (visibles.length === 1 ? " día" : " días") +
+        " para pedir esta semana · pedidos a las " + textoHoras(horasCard);
+    } else if (visibles.length){
+      var personasTxt = card.getAttribute("data-personas") || "2";
+      resumen.textContent = "Mesa para " + personasTxt + " personas · " +
+        visibles.length + (visibles.length === 1 ? " día" : " días") +
+        " con mesa esta semana · reservas a las " + textoHoras(horasCard);
+    } else {
+      resumen.textContent = soloLlevarResumen
+        ? "Sin pedidos confirmados ahora mismo. Vuelve mañana: se revisa a diario."
+        : "Sin mesas confirmadas ahora mismo. Vuelve mañana: se revisa a diario.";
+      if (botonReservar) botonReservar.hidden = true;
+    }
+    var anclaResumen = card.querySelector(".horas-reserva") || botonReservar;
+    if (anclaResumen) card.insertBefore(resumen, anclaResumen);
+    else card.appendChild(resumen);
+    }
+  });
+
+  /* ---------- ¿Qué buscas? ----------
+     Solo tres filtros: «Todo» (todos los negocios), «Para llevar»
+     (negocios con comida para llevar) y «Mesas libres» (negocios
+     con mesas libres publicadas; un negocio solo para llevar o
+     solo por llamadas, como Pollos D'Lola, no entra en mesas). */
+  function cumpleMomento(card, momento){
+    if (momento === "llevar"){
+      return card.getAttribute("data-para-llevar") === "1";
+    }
+    if (momento === "mesas"){
+      if (card.getAttribute("data-solo-llevar") === "1" ||
+          card.getAttribute("data-solo-llamar") === "1") return false;
+      return diasVisibles(card).length > 0;
+    }
+    return true; /* «Todo» */
+  }
+
+  document.querySelectorAll(".momento-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll(".momento-btn").forEach(function(otro){
+        otro.setAttribute("aria-pressed", otro === btn ? "true" : "false");
+      });
+      var momento = btn.getAttribute("data-momento");
+      var visibles = 0;
+      document.querySelectorAll('.card[data-real="1"]').forEach(function(card){
+        var ok = cumpleMomento(card, momento);
+        card.hidden = !ok;
+        if (ok) visibles++;
+      });
+      document.querySelectorAll(".city-title").forEach(function(t){
+        t.hidden = visibles === 0;
+      });
+      document.getElementById("sinResultados").hidden = visibles !== 0;
+    });
+  });
+
+  /* ---------- Avisos solo con permiso ----------
+     Nada de listas sin permiso: el cliente lo pide y lo confirma
+     él mismo por WhatsApp. */
+  var botonAvisos = document.getElementById("quieroAvisos");
+  var formAvisos = document.getElementById("avisosForm");
+  if (botonAvisos && formAvisos){
+    botonAvisos.addEventListener("click", function(){
+      formAvisos.hidden = false;
+      botonAvisos.setAttribute("aria-expanded", "true");
+      botonAvisos.hidden = true;
+      document.getElementById("avisosNombre").focus();
+    });
+    var errAvisos = document.getElementById("avisosError");
+    function tiposElegidos(){
+      return Array.prototype.slice
+        .call(formAvisos.querySelectorAll('input[name="avisosTipo"]:checked'))
+        .map(function(c){ return c.value; });
+    }
+    function mensajeAvisos(){
+      var nombreA = document.getElementById("avisosNombre").value.trim();
+      var telA = document.getElementById("avisosTelefono").value.trim();
+      var puebloA = document.getElementById("avisosPueblo").value.trim();
+      var tipos = tiposElegidos();
+      return "Hola, vengo de Mesas Libres Hoy" + (nombreA ? ". Soy " + nombreA : "") + "." +
+        "\nDoy mi permiso para recibir avisos por WhatsApp" +
+        (telA ? " en el " + telA : "") + "." +
+        (puebloA ? "\nMi pueblo/localidad: " + puebloA + "." : "") +
+        (tipos.length ? "\nQuiero recibir avisos de: " + tipos.join(", ") + "." : "") +
+        "\nSé que puedo darme de baja escribiendo BAJA. Gracias.";
+    }
+    function actualizaPreviewAvisos(){
+      var previewA = document.getElementById("avisosPreview");
+      var algo = document.getElementById("avisosNombre").value.trim() ||
+        document.getElementById("avisosTelefono").value.trim() ||
+        document.getElementById("avisosPueblo").value.trim() ||
+        tiposElegidos().length;
+      previewA.hidden = !algo;
+      if (algo){
+        document.getElementById("avisosPreviewText").textContent = mensajeAvisos();
+      }
+    }
+    formAvisos.addEventListener("input", function(){
+      errAvisos.hidden = true;
+      actualizaPreviewAvisos();
+    });
+    formAvisos.addEventListener("change", function(){
+      errAvisos.hidden = true;
+      actualizaPreviewAvisos();
+    });
+    formAvisos.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var nombreA = document.getElementById("avisosNombre").value.trim();
+      var telA = document.getElementById("avisosTelefono").value.trim();
+      var puebloA = document.getElementById("avisosPueblo").value.trim();
+      if (nombreA.length < 2){
+        errAvisos.textContent = "Escribe tu nombre, por favor.";
+        errAvisos.hidden = false;
+        document.getElementById("avisosNombre").focus();
+        return;
+      }
+      var limpioA = telA.replace(/[\s.-]/g, "").replace(/^\+34/, "");
+      if (!/^[6789]\d{8}$/.test(limpioA)){
+        errAvisos.textContent = "Revisa tu teléfono: tiene que tener 9 cifras.";
+        errAvisos.hidden = false;
+        document.getElementById("avisosTelefono").focus();
+        return;
+      }
+      if (puebloA.length < 2){
+        errAvisos.textContent = "Escribe tu pueblo o localidad, por favor.";
+        errAvisos.hidden = false;
+        document.getElementById("avisosPueblo").focus();
+        return;
+      }
+      if (!tiposElegidos().length){
+        errAvisos.textContent = "Elige al menos una cosa de la que quieres que te avisemos.";
+        errAvisos.hidden = false;
+        var primera = formAvisos.querySelector('input[name="avisosTipo"]');
+        if (primera) primera.focus();
+        return;
+      }
+      errAvisos.hidden = true;
+      window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(mensajeAvisos()), "_blank");
+    });
+  }
+
+  /* ---------- Guardar en la pantalla de inicio ----------
+     El cliente que escanea el QR no pierde el enlace: en Android se usa
+     el aviso de instalación del navegador si lo ofrece; en iPhone (y si
+     Android no ofrece el aviso) salen los pasos cortos. El acceso se
+     llama «Reserva mesas y comidas para llevar» (título, manifiesto y
+     apple-mobile-web-app-title). Si ya está abierto como app guardada,
+     el botón se oculta. Con el enlace directo «#guardar» al final de la
+     URL (para ponerlo en la descripción/bio), el panel de instrucciones
+     se abre solo al llegar y la página baja hasta él. */
+  (function(){
+    var caja = document.getElementById("guardarInicio");
+    var boton = document.getElementById("guardarPantalla");
+    var pasos = document.getElementById("guardarPasos");
+    if (!caja || !boton || !pasos) return;
+
+    function abiertoComoApp(){
+      return (window.matchMedia &&
+        window.matchMedia("(display-mode: standalone)").matches) ||
+        window.navigator.standalone === true ||
+        document.referrer.indexOf("android-app://") === 0;
+    }
+    if (abiertoComoApp()){ caja.hidden = true; return; }
+    if (window.matchMedia){
+      var mq = window.matchMedia("(display-mode: standalone)");
+      var alCambiar = function(e){ if (e.matches) caja.hidden = true; };
+      if (mq.addEventListener) mq.addEventListener("change", alCambiar);
+      else if (mq.addListener) mq.addListener(alCambiar);
+    }
+
+    var avisoInstalacion = null;
+    window.addEventListener("beforeinstallprompt", function(ev){
+      ev.preventDefault();
+      avisoInstalacion = ev;
+    });
+    window.addEventListener("appinstalled", function(){
+      avisoInstalacion = null;
+      caja.hidden = true;
+    });
+
+    var ua = window.navigator.userAgent || "";
+    var esIphone = /iPhone|iPad|iPod/i.test(ua) ||
+      (window.navigator.platform === "MacIntel" &&
+        window.navigator.maxTouchPoints > 1);
+    var esAndroid = /Android/i.test(ua);
+
+    function muestraPasos(desdeEnlaceDirecto){
+      var titulo = document.getElementById("guardarPasosTitulo");
+      var lista = document.getElementById("guardarPasosLista");
+      lista.innerHTML = "";
+      var textos;
+      if (esIphone){
+        titulo.textContent = "En tu iPhone, en 3 toques:";
+        textos = [
+          "Toca «Compartir» (el cuadrado con la flecha hacia arriba, abajo en Safari).",
+          "Toca «Añadir a pantalla de inicio».",
+          "Déjalo con el nombre «Reserva mesas y comidas para llevar» y toca «Añadir»."
+        ];
+      } else if (esAndroid){
+        titulo.textContent = "En tu Android, en 3 toques:";
+        textos = [
+          "Toca el menú ⋮ de Chrome (arriba a la derecha).",
+          "Toca «Añadir a pantalla de inicio» o «Instalar app».",
+          "Déjalo con el nombre «Reserva mesas y comidas para llevar» y toca «Añadir»."
+        ];
+      } else {
+        titulo.textContent = "Guárdalo en tu móvil:";
+        textos = [
+          "En iPhone: toca «Compartir» y después «Añadir a pantalla de inicio».",
+          "En Android: toca el menú ⋮ del navegador y después «Añadir a pantalla de inicio» o «Instalar app».",
+          "Déjalo con el nombre «Reserva mesas y comidas para llevar»."
+        ];
+      }
+      textos.forEach(function(texto){
+        var li = document.createElement("li");
+        li.textContent = texto;
+        lista.appendChild(li);
+      });
+      pasos.hidden = false;
+      boton.setAttribute("aria-expanded", "true");
+      if (desdeEnlaceDirecto){
+        /* Desde la bio/descripción: baja hasta el panel, para que se
+           vean los pasos completos y el nombre sin seguir bajando. */
+        pasos.scrollIntoView({behavior:"smooth", block:"start"});
+      } else {
+        pasos.scrollIntoView({behavior:"smooth", block:"nearest"});
+      }
+    }
+
+    boton.addEventListener("click", function(){
+      if (avisoInstalacion){
+        var aviso = avisoInstalacion;
+        avisoInstalacion = null;
+        /* Aviso de instalación del navegador (no es un diálogo de la página) */
+        var mostrarAvisoInstalacion = aviso.prompt.bind(aviso);
+        mostrarAvisoInstalacion();
+        if (aviso.userChoice && aviso.userChoice.then){
+          aviso.userChoice.then(function(eleccion){
+            if (eleccion && eleccion.outcome === "accepted"){
+              caja.hidden = true;
+            } else {
+              muestraPasos();
+            }
+          }).catch(muestraPasos);
+        }
+        return;
+      }
+      if (!pasos.hidden){
+        pasos.hidden = true;
+        boton.setAttribute("aria-expanded", "false");
+        return;
+      }
+      muestraPasos();
+    });
+
+    /* Enlace directo para la descripción/bio: si la URL lleva
+       «#guardar», abre directamente el panel «Guárdalo en tu móvil»
+       y baja hasta él, sin que el cliente tenga que tocar el botón.
+       También vale si el enlace se toca estando ya en la página. */
+    function abreSiEnlaceDirecto(){
+      var fragmento = (window.location.hash || "")
+        .replace(/\/+$/, "").toLowerCase();
+      try { fragmento = decodeURIComponent(fragmento); } catch (e) {}
+      if (fragmento === "#guardar") muestraPasos(true);
+    }
+    window.addEventListener("hashchange", abreSiEnlaceDirecto);
+    abreSiEnlaceDirecto();
+  })();
+
+})();
+</script>
+
+<script>
+/* ---------- Lista compacta: fila pequeña + ficha completa al tocar ----------
+   Se ejecuta después del script principal, así que la ficha que se
+   despliega es exactamente la de siempre (foto grande, dirección,
+   horas, «Reserva hoy/mañana/para otro día», semana, «Llamar» y, en
+   Pollos D'Lola, solo llamada), con todos sus botones funcionando. */
+(function(){
+  "use strict";
+  var ahora = new Date();
+  function isoLocal(d){
+    return d.getFullYear() + "-" +
+      String(d.getMonth() + 1).padStart(2, "0") + "-" +
+      String(d.getDate()).padStart(2, "0");
+  }
+  var hoyIso = isoLocal(ahora);
+
+  function estadoDe(card){
+    /* Solo por llamada: estado según su horario de apertura. */
+    if (card.getAttribute("data-solo-llamar") === "1"){
+      var dias = (card.getAttribute("data-dias-abierto") || "")
+        .split(",").map(function(d){ return parseInt(d, 10); });
+      function minutos(h){
+        var p = (h || "").split(":");
+        return p.length === 2 ? parseInt(p[0],10)*60 + parseInt(p[1],10) : null;
+      }
+      var abre = minutos(card.getAttribute("data-abre"));
+      var cierra = minutos(card.getAttribute("data-cierra"));
+      var minAhora = ahora.getHours()*60 + ahora.getMinutes();
+      var abierto = dias.indexOf(ahora.getDay()) !== -1 &&
+        abre !== null && cierra !== null && minAhora >= abre && minAhora < cierra;
+      return abierto
+        ? {texto:"Abierto ahora · solo llamadas", cerrado:false}
+        : {texto:"Solo llamadas", cerrado:true};
+    }
+    var visibles = Array.prototype.slice
+      .call(card.querySelectorAll(".dia-btn"))
+      .filter(function(b){ return !b.hidden; });
+    var hora = (card.getAttribute("data-horas-reserva") ||
+                card.getAttribute("data-hora") || "").split(",")[0].trim();
+    var soloLlevar = card.getAttribute("data-solo-llevar") === "1";
+    var hoy = visibles.some(function(b){
+      return b.getAttribute("data-fecha") === hoyIso &&
+        !b.classList.contains("dia-pronto");
+    });
+    if (hoy){
+      return {texto:(soloLlevar ? "Para llevar hoy" : "Mesa libre hoy") +
+        (hora ? " · " + hora : ""), cerrado:false};
+    }
+    if (visibles.length){
+      return {texto:(soloLlevar ? "Para llevar esta semana" : "Mesa libre esta semana") +
+        (hora ? " · " + hora : ""), cerrado:false};
+    }
+    return {texto:soloLlevar ? "Sin pedidos ahora" : "Sin mesas ahora", cerrado:true};
+  }
+
+  var tarjetas = Array.prototype.slice
+    .call(document.querySelectorAll('.card[data-real="1"]'));
+  if (!tarjetas.length) return;
+  document.body.classList.add("compacta");
+  /* escala-tarjetas-2026-12-17: tamaño según el número de negocios.
+     <=3 grandes, 4-6 medianas 2 columnas, 7-12 compactas 2/3
+     columnas, >12 filas pequeñas. Solo cambia el tamaño de la
+     tarjeta cerrada; la ficha al tocar es la de siempre. */
+  var nivel = tarjetas.length <= 3 ? 1
+    : tarjetas.length <= 6 ? 2
+    : tarjetas.length <= 12 ? 3 : 4;
+  document.body.classList.add("tier-" + nivel);
+  var lista = document.getElementById("cardsReal");
+  if (lista) lista.setAttribute("data-tier", String(nivel));
+
+  tarjetas.forEach(function(card, i){
+    var nombre = card.getAttribute("data-negocio") || "";
+    var detalle = document.createElement("div");
+    detalle.className = "card-detail";
+    detalle.id = "detalle-sitio-" + (i + 1);
+    detalle.hidden = true;
+    while (card.firstChild) detalle.appendChild(card.firstChild);
+
+    var fila = document.createElement("button");
+    fila.type = "button";
+    fila.className = "compact-row";
+    fila.setAttribute("aria-expanded", "false");
+    fila.setAttribute("aria-controls", detalle.id);
+    fila.setAttribute("aria-label", "Ver la ficha completa de " + nombre);
+
+    var foto = detalle.querySelector(".foto");
+    if (foto){
+      var mini = document.createElement("img");
+      mini.className = "compact-thumb" +
+        (foto.classList.contains("foto-tere") ? " compact-thumb-tere" : "");
+      mini.src = foto.getAttribute("src");
+      mini.alt = "";
+      mini.loading = "lazy";
+      mini.decoding = "async";
+      fila.appendChild(mini);
+    } else {
+      fila.appendChild(document.createElement("span"));
+    }
+
+    var principal = document.createElement("span");
+    principal.className = "compact-main";
+    var nombreEl = document.createElement("span");
+    nombreEl.className = "compact-name";
+    nombreEl.textContent = nombre;
+    principal.appendChild(nombreEl);
+    var zonaEl = document.createElement("span");
+    zonaEl.className = "compact-zone";
+    zonaEl.textContent = card.getAttribute("data-zone") || "";
+    principal.appendChild(zonaEl);
+    var meta = [];
+    var oferta = (card.getAttribute("data-oferta") || "").trim();
+    if (oferta) meta.push(oferta);
+    if (card.getAttribute("data-para-llevar") === "1" &&
+        card.getAttribute("data-solo-llevar") !== "1") meta.push("Para llevar");
+    if (card.getAttribute("data-solo-llevar") === "1" &&
+        card.getAttribute("data-solo-llamar") !== "1") meta.push("Solo para llevar");
+    if (meta.length){
+      var metaEl = document.createElement("span");
+      metaEl.className = "compact-meta";
+      metaEl.textContent = meta.join(" · ");
+      principal.appendChild(metaEl);
+    }
+    var estado = estadoDe(card);
+    var badge = document.createElement("span");
+    badge.className = "estado-badge" + (estado.cerrado ? " cerrado" : "");
+    badge.textContent = estado.texto;
+    principal.appendChild(badge);
+    fila.appendChild(principal);
+
+    var lado = document.createElement("span");
+    var chevron = document.createElement("span");
+    chevron.className = "compact-chevron";
+    chevron.setAttribute("aria-hidden", "true");
+    chevron.textContent = "›";
+    lado.appendChild(chevron);
+    var ver = document.createElement("span");
+    ver.className = "compact-ver";
+    ver.textContent = "Ver ficha";
+    lado.appendChild(ver);
+    fila.appendChild(lado);
+
+    card.appendChild(fila);
+    card.appendChild(detalle);
+
+    fila.addEventListener("click", function(){
+      var abrir = detalle.hidden;
+      /* Acordeón: solo una ficha abierta a la vez. */
+      tarjetas.forEach(function(otra){
+        var d = otra.querySelector(".card-detail");
+        var f = otra.querySelector(".compact-row");
+        if (d) d.hidden = true;
+        if (f){
+          f.setAttribute("aria-expanded", "false");
+          var v = f.querySelector(".compact-ver");
+          if (v) v.textContent = "Ver ficha";
+        }
+      });
+      detalle.hidden = !abrir;
+      fila.setAttribute("aria-expanded", abrir ? "true" : "false");
+      ver.textContent = abrir ? "Cerrar" : "Ver ficha";
+      if (abrir) card.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesas Libres Hoy — Reserva mesa o pide para llevar en Almería</title>
+<meta name="description" content="Qué hay libre hoy cerca de ti en bares y restaurantes de Almería. Reserva mesa o pide comida para llevar en un toque, sin registro.">
+<meta name="theme-color" content="#7c2d12">
+<link rel="icon" href="clientes/assets/icon-192.png">
+<link rel="apple-touch-icon" href="clientes/assets/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#fff7ed;color:#292524;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+/* Logo en su propia banda blanca: nunca encima de una foto */
+.logo-band{background:#fff;border-bottom:1px solid #fed7aa;padding:22px 20px 18px;text-align:center}
+.logo-card{display:inline-block;background:#fff;border:1px solid #ffedd5;border-radius:20px;padding:12px 20px;box-shadow:0 6px 18px rgba(124,45,18,.10)}
+.logo-card img{display:block;width:min(240px,70vw);height:auto}
+.badge{display:inline-block;margin-top:14px;background:#ea580c;color:#fff;font-weight:700;font-size:.85rem;padding:6px 14px;border-radius:999px}
+/* Foto principal en bloque propio, debajo del logo */
+.hero-foto{margin:22px 0 0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.14)}
+.hero-foto img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.hero-foto figcaption{padding:11px 16px;font-weight:600;font-size:.95rem;color:#57534e}
+.intro{padding:24px 0 4px}
+h1{font-size:clamp(2.1rem,8.5vw,3.4rem);line-height:1.05;letter-spacing:-.02em}
+.intro p{font-size:clamp(1.05rem,4.5vw,1.3rem);margin-top:12px;max-width:34em;color:#44403c}
+main{padding:22px 0 40px}
+.botones{display:grid;gap:14px}
+.boton{display:flex;align-items:center;gap:16px;text-decoration:none;border-radius:20px;padding:20px;color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.16)}
+.boton:active{transform:scale(.99)}
+.boton .icono{font-size:2rem;line-height:1}
+.boton strong{display:block;font-size:1.45rem;line-height:1.15}
+.boton .sub{opacity:.92;font-size:1rem}
+.clientes{background:linear-gradient(135deg,#ea580c,#c2410c)}
+.negocios{background:linear-gradient(135deg,#292524,#44403c)}
+/* Rejilla ordenada de fotos genéricas de hostelería */
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.fotos figure{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.10)}
+.fotos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.fotos figcaption{padding:10px 12px;font-size:.92rem;font-weight:600}
+.pasos{margin-top:26px;background:#fff;border-radius:20px;padding:22px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.pasos h2{font-size:1.3rem;margin-bottom:14px}
+.pasos ol{list-style:none;display:grid;gap:12px}
+.pasos li{display:flex;gap:12px;align-items:flex-start;font-size:1.05rem}
+.num{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:#ffedd5;color:#c2410c;font-weight:800;display:flex;align-items:center;justify-content:center}
+footer{text-align:center;padding:0 20px 34px;color:#78716c;font-size:.95rem}
+@media(min-width:640px){.botones{grid-template-columns:1fr 1fr}.hero-foto img{aspect-ratio:16/8}}
+
+/* compacta-2026-12-17: portada móvil compacta, logo pequeño y tira de fotos */
+.logo-band{padding:10px 16px 8px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.logo-card{padding:6px 10px;border-radius:14px}
+.logo-card img{width:min(120px,38vw)}
+.badge{margin-top:0;font-size:.78rem;padding:4px 10px}
+.wrap{padding:0 14px}
+.intro{padding:12px 0 0;text-align:center}
+h1{font-size:clamp(1.55rem,6.5vw,2.2rem)}
+.intro p{font-size:1rem;margin-top:6px}
+.tira-fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.tira-fotos figure{margin:0;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.10)}
+.tira-fotos img{display:block;width:100%;height:80px;object-fit:cover}
+.tira-fotos figcaption{padding:4px 6px;font-size:.72rem;font-weight:600;line-height:1.25;color:#57534e}
+main{padding:12px 0 28px}
+.botones{gap:10px}
+.boton{padding:14px 16px;border-radius:16px;gap:12px}
+.boton .icono{font-size:1.5rem}
+.boton strong{font-size:1.18rem}
+.boton .sub{font-size:.92rem}
+.pasos{margin-top:16px;padding:16px;border-radius:16px}
+.pasos h2{font-size:1.1rem;margin-bottom:10px}
+.pasos ol{gap:8px}
+.pasos li{font-size:.98rem}
+.num{width:26px;height:26px;font-size:.9rem}
+footer{padding:0 16px 24px;font-size:.88rem}
+@media(min-width:640px){.tira-fotos img{height:90px}}
+</style>
+</head>
+<body>
+<header class="logo-band">
+  <div class="logo-card">
+    <img src="assets/logo-mesas-libres-hoy.webp" width="800" height="688" alt="Mesas Libres Hoy y comida para llevar">
+  </div>
+  <div><span class="badge">🍽️ Hostelería de Almería</span></div>
+</header>
+<div class="wrap">
+
+  <section class="intro">
+    <h1>Mesas Libres Hoy</h1>
+    <p>Qué hay libre hoy, cerca de ti, en bares y restaurantes de Almería. Reserva mesa o pide comida para llevar en un toque, sin registro.</p>
+  </section>
+  <div class="tira-fotos" aria-label="Fotos de hostelería">
+    <figure class="hero-foto">
+    <img src="assets/generica-terraza.webp" width="1200" height="680" alt="Terraza de un bar con mesas y sombrillas en un día soleado">
+    <figcaption>Terrazas, bares y restaurantes cerca de ti</figcaption>
+  </figure>
+    <figure>
+        <img src="assets/generica-interior-bar.webp" width="900" height="692" loading="lazy" decoding="async" alt="Interior luminoso de un bar con mesas y barra">
+        <figcaption>Bares y restaurantes de la provincia</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/generica-comida-para-llevar.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Bolsa y envases de comida para llevar listos para recoger en la barra de un bar">
+        <figcaption>Comida para llevar para recoger hoy</figcaption>
+      </figure>
+  </div>
+  <main>
+    <nav class="botones">
+      <a class="boton clientes" href="clientes/">
+        <span class="icono" aria-hidden="true">🍽️</span>
+        <span><strong>Para clientes</strong><span class="sub">Reserva mesa o pide para llevar</span></span>
+      </a>
+      <a class="boton negocios" href="negocios/">
+        <span class="icono" aria-hidden="true">🏪</span>
+        <span><strong>Para negocios</strong><span class="sub">Publica tus mesas libres y tu comida para llevar</span></span>
+      </a>
+    </nav>
+
+    <section class="pasos">
+      <h2>Así de fácil</h2>
+      <ol>
+        <li><span class="num">1</span> Mira qué sitios tienen mesa libre o comida para llevar hoy.</li>
+        <li><span class="num">2</span> Toca el negocio que te guste y elige la hora.</li>
+        <li><span class="num">3</span> Confirma por WhatsApp o llamada, sin registro ni comisiones.</li>
+      </ol>
+    </section>
+  </main>
+</div>
+<footer>Mesas Libres Hoy · Negocios locales de Almería</footer>
+</body>
+</html>

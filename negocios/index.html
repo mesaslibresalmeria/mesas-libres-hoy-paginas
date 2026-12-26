@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Mesas Libres Hoy para Negocios</title>
+<meta name="description" content="Mesas Libres Hoy para negocios locales de Almería: estados que caducan (mesa ahora, hoy mediodía, hoy noche, para llevar ahora), ficha mínima, publicar en 30 segundos y reservas o pedidos por WhatsApp pre-rellenado. Un solo plan: 19 €/mes IVA incluido, sin alta, sin permanencia y sin comisión. Precio fundador bloqueado 12 meses." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#eef6f4; --surface:#ffffff; --surface2:#e2efec; --ink:#0b2e2b; --muted:#4c6661;
+    --teal:#0b5a52; --teal-strong:#07423c; --coral:#e4572e; --sun:#f4b942; --wa:#1faa55; --wa-ink:#ffffff;
+    --line:#cfe0dc; --chip:#ffffff; --shadow:0 18px 40px rgba(7,66,60,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a1f1d; --surface:#122e2a; --surface2:#183a35; --ink:#eaf5f2; --muted:#a9c4be;
+      --teal:#2ea896; --teal-strong:#7fd8c8; --coral:#ff8a5f; --sun:#f4b942; --wa:#25b45e;
+      --line:#264a44; --chip:#122e2a; --shadow:0 18px 40px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:18px; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3{font-family:"Bricolage Grotesque","Archivo",sans-serif;line-height:1.08;margin:0}
+  a{color:var(--teal)}
+  button,input,select{font:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  [hidden]{display:none !important}
+
+  /* ---------- Pitch (vista negocio) ---------- */
+  .hero{padding-top:44px;padding-bottom:34px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--teal-strong);margin-bottom:18px}
+  .brand-logo{display:block;width:min(260px,72vw);height:auto;background:#ffffff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:14px 18px;margin-bottom:24px}
+  .brand .dot{width:34px;height:34px;border-radius:10px;background:var(--teal);display:grid;place-items:center;color:#fff;flex:none}
+  .brand .dot svg{width:20px;height:20px}
+  h1{font-size:clamp(2.3rem,6vw,3.9rem);font-weight:800;letter-spacing:-.01em}
+  h1 .hl{color:var(--coral)}
+  .lede{font-size:1.28rem;color:var(--muted);margin:18px 0 20px;max-width:34em}
+  .lede strong{color:var(--ink)}
+  .publi-points{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:11px;max-width:34em}
+  .publi-points li{position:relative;padding-left:36px;font-weight:600}
+  .publi-points li::before{
+    content:"\2713";position:absolute;left:0;top:1px;width:25px;height:25px;border-radius:50%;
+    background:var(--sun);color:#4a3200;font-weight:800;font-size:.9rem;display:grid;place-items:center;
+  }
+  .pill.featured{background:var(--sun);border-color:var(--sun);color:#4a3200}
+  .kit-photo{margin:0 0 26px;max-width:34em}
+  .kit-photo img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+  .kit-photo figcaption{margin-top:10px;color:var(--muted);font-size:.98rem;font-weight:600}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:52px;padding:12px 22px;border-radius:999px;border:0;
+    font-weight:700;text-decoration:none;font-size:1rem;text-align:center;
+  }
+  .btn-wa{background:var(--wa);color:var(--wa-ink)}
+  .btn-ghost{background:transparent;color:var(--teal-strong);border:2px solid var(--line)}
+  .btn svg{width:20px;height:20px;flex:none}
+  .price-note{margin-top:16px;color:var(--muted);font-size:.98rem}
+  .price-note strong{color:var(--ink)}
+
+  .mock{background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:22px}
+  .mock-tag{display:inline-block;background:var(--sun);color:#4a3200;font-weight:700;font-size:.8rem;padding:3px 10px;border-radius:999px;margin-bottom:14px}
+  .mock h3{font-size:1.45rem;font-weight:800}
+  .mock .where{color:var(--muted);margin:4px 0 16px}
+  .mock .offer{background:var(--surface2);border-radius:16px;padding:14px 16px;font-weight:600}
+  .mock .meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .pill{border:1.5px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.92rem;font-weight:600}
+  .pill.free{border-color:var(--wa);color:var(--wa)}
+  .pill.takeaway{border-color:var(--coral);color:var(--coral)}
+  .mock .menu{border-top:2px dashed var(--line);margin-top:16px;padding-top:14px}
+  .mock .menu-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:800}
+  .mock .menu-head .price{color:var(--coral);font-family:"Bricolage Grotesque",sans-serif;font-size:1.3rem;white-space:nowrap}
+  .mock .menu p{margin:6px 0 0;color:var(--muted)}
+  .chat + .chat{margin-top:10px}
+  .chat{margin-top:18px;background:var(--surface2);border-radius:16px 16px 16px 4px;padding:13px 15px;font-size:.96rem}
+  .chat b{display:block;margin-bottom:2px}
+  .chat .tick{color:var(--wa);font-weight:700}
+
+  section.wrap{padding-top:34px;padding-bottom:34px}
+  h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;margin-bottom:10px}
+  .sub{color:var(--muted);max-width:42em;margin:0 0 26px;font-size:1.08rem}
+  .who{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+  .who span{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 15px;font-weight:700;font-size:.98rem}
+  .who span.hot{border-color:var(--coral);color:var(--coral)}
+  .city-head{font-size:1.55rem;font-weight:800;margin:34px 0 14px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .city-head small{font-family:"Archivo",sans-serif;font-size:.95rem;font-weight:600;color:var(--muted)}
+  .card .tag{display:inline-block;align-self:flex-start;border-radius:999px;padding:3px 11px;font-size:.85rem;font-weight:700;background:var(--surface2);color:var(--teal-strong)}
+  .card .tag.takeaway{background:var(--coral);color:#fff}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+  .step .num{width:38px;height:38px;border-radius:50%;background:var(--coral);color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;display:grid;place-items:center;font-size:1.1rem;margin-bottom:14px}
+  .step h3{font-size:1.2rem;margin-bottom:8px}
+  .step p{margin:0;color:var(--muted)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
+  .panel h3{font-size:1.25rem;margin-bottom:12px}
+  .panel ul{margin:0;padding-left:1.2em;color:var(--muted)}
+  .panel li{margin:7px 0}
+  .panel li strong{color:var(--ink)}
+  .panel p{color:var(--muted);margin:12px 0 0}
+  .panel ul.menu-lines{list-style:none;padding-left:0}
+  .panel ul.menu-lines li{margin:0;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .panel ul.menu-lines li:last-child{border-bottom:0}
+  .price-box{background:var(--teal-strong);color:#eaf5f2;border-radius:26px;padding:34px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+  @media (prefers-color-scheme: dark){.price-box{background:#0e3a35}}
+  .price-box h2{color:#fff}
+  .price-box p{color:#bcd8d2;margin:0;max-width:36em}
+  .price-big{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:3.2rem;color:#fff;line-height:1;text-align:center}
+  .price-big small{display:block;font-size:1rem;font-weight:600;color:#bcd8d2;margin-top:6px}
+  .pay-box{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:28px}
+  .pay-box h3{font-size:1.5rem;font-weight:800;margin-bottom:8px}
+  .pay-sub{color:var(--muted);margin:0 0 20px;max-width:42em}
+  .pay-sub strong{color:var(--ink)}
+  .pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .pay-card{background:var(--surface2);border-radius:20px;padding:22px;display:flex;flex-direction:column}
+  .pay-name{font-family:"Bricolage Grotesque","Archivo",sans-serif;font-weight:800;font-size:1.3rem}
+  .pay-card p{color:var(--muted);margin:8px 0 14px}
+  .pay-number{font-family:"Bricolage Grotesque","Archivo",sans-serif;font-size:1.7rem;font-weight:800;letter-spacing:.02em;margin-top:auto;margin-bottom:16px}
+  .pay-card .btn{width:100%}
+  .btn-bizum{background:#00796f;color:#ffffff}
+  .btn-paypal{background:#003087;color:#ffffff}
+  .pay-after{margin:18px 0 0;color:var(--muted)}
+  .pay-after a{font-weight:700}
+  .faq p strong{color:var(--ink)}
+  .faq details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px 20px;margin-bottom:12px}
+  .faq summary{font-weight:700;padding:14px 0;cursor:pointer;min-height:44px}
+  .faq p{color:var(--muted);margin:0 0 16px}
+  footer{padding:30px 0 44px;color:var(--muted);font-size:.95rem;border-top:1px solid var(--line);margin-top:10px}
+  footer .david-link{display:inline-block;padding:10px 4px;color:var(--muted)}
+
+
+  /* ---------- Estados, momentos, contador, kit y lanzamiento ---------- */
+  .mock .fresh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;font-size:.92rem;font-weight:700;color:var(--teal-strong)}
+  .mock .fresh .seal{background:var(--teal);color:#fff;border-radius:999px;padding:3px 11px}
+  .mock .state-line{background:var(--surface2);border-radius:14px;padding:12px 15px;font-weight:700}
+  .mock .state-line small{display:block;font-weight:600;color:var(--muted);margin-top:2px}
+  .mock-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .mock-actions span{flex:1 1 auto;text-align:center;border-radius:999px;padding:10px 14px;font-weight:700;font-size:.95rem;border:2px solid var(--line)}
+  .mock-actions .main{background:var(--wa);border-color:var(--wa);color:#fff}
+  .demo-label{font-weight:800;margin:20px 0 8px}
+  .state-btns{display:flex;flex-wrap:wrap;gap:8px}
+  .state-btns button{min-height:46px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;padding:8px 16px}
+  .state-btns button[aria-pressed="true"]{background:var(--coral);border-color:var(--coral);color:#fff}
+  .moments{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+  .moments span{background:var(--surface);border:2px solid var(--teal);color:var(--teal-strong);border-radius:999px;padding:10px 18px;font-weight:800}
+  .state-list{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:8px 24px}
+  .state-list div{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .state-list div:last-child{border-bottom:0}
+  .state-list b{font-family:"Bricolage Grotesque","Archivo",sans-serif;font-size:1.12rem}
+  .state-list span{color:var(--muted)}
+  .checklist{list-style:none;margin:0;padding:0;display:grid;gap:11px;color:var(--muted)}
+  .checklist li{position:relative;padding-left:36px}
+  .checklist li::before{content:"\2713";position:absolute;left:0;top:1px;width:25px;height:25px;border-radius:50%;background:var(--sun);color:#4a3200;font-weight:800;font-size:.9rem;display:grid;place-items:center}
+  .checklist strong{color:var(--ink)}
+  .value-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 18px}
+  .value-stat{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;text-align:center}
+  .value-stat b{display:block;font-family:"Bricolage Grotesque","Archivo",sans-serif;font-size:2.2rem;line-height:1;color:var(--coral)}
+  .value-stat span{display:block;margin-top:8px;color:var(--muted);font-weight:600;font-size:.95rem}
+  .kit-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:center}
+  .kit-grid img{width:100%;max-width:340px;height:auto;display:block;margin:0 auto;border:1px solid var(--line);border-radius:18px;background:#fff}
+  .launch-rows{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:8px 24px}
+  .launch-rows article{padding:18px 0;border-bottom:1px dashed var(--line)}
+  .launch-rows article:last-child{border-bottom:0}
+  .launch-rows h3{font-size:1.22rem;margin-bottom:6px}
+  .launch-rows p{margin:0;color:var(--muted);max-width:46em}
+  .launch-rows p strong{color:var(--ink)}
+  .btn-disabled{background:var(--surface2);color:var(--muted);border:2px dashed var(--line)}
+  @media (max-width:820px){
+    .value-grid{grid-template-columns:1fr 1fr}
+    .kit-grid{grid-template-columns:1fr}
+  }
+
+  /* ---------- Panel de contactos (vista David) ---------- */
+  .panel-head{padding-top:36px;padding-bottom:8px}
+  .panel-head h1{font-size:clamp(2rem,5vw,3rem)}
+  .howto{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;margin:22px 0}
+  .howto ol{margin:0;padding-left:1.3em}
+  .howto li{margin:8px 0}
+  .linkbox{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .linkbox input{
+    flex:1 1 260px;min-height:52px;border-radius:14px;border:2px solid var(--line);
+    background:var(--bg);color:var(--ink);padding:10px 14px;font-size:1rem;min-width:0;
+  }
+  .linkbox input:focus{outline:3px solid var(--sun);border-color:transparent}
+  .msg-preview{background:var(--surface2);border-radius:16px 16px 16px 4px;padding:16px 18px;margin-top:16px;white-space:pre-wrap;font-size:.98rem}
+  .msg-preview .missing{background:var(--sun);color:#4a3200;border-radius:6px;padding:0 6px;font-weight:700}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .btn-small{min-height:46px;padding:9px 18px;font-size:.95rem}
+  .btn-teal{background:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){.btn-teal{color:#06231f}}
+  .count{color:var(--muted);margin:12px 0 18px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;padding-bottom:10px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:4px}
+  .card.sent{opacity:.62}
+  .card h3{font-size:1.18rem;font-weight:700}
+  .card .zone{color:var(--teal-strong);font-weight:700;font-size:.88rem}
+  .card .addr{color:var(--muted);font-size:.94rem}
+  .card .phone{font-size:1.22rem;font-weight:700;letter-spacing:.02em;margin:6px 0 2px}
+  .card .kind{color:var(--muted);font-size:.88rem}
+  .card .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .card .actions .btn{min-height:46px;padding:9px 16px;font-size:.94rem;flex:1 1 auto}
+  .mark{
+    margin-top:10px;min-height:42px;border-radius:999px;border:1.5px dashed var(--line);
+    background:transparent;color:var(--muted);font-weight:600;font-size:.9rem;padding:8px 14px;
+  }
+  .card.sent .mark{border-style:solid;border-color:var(--wa);color:var(--wa)}
+  .tip{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:22px 0;color:var(--muted)}
+  .tip strong{color:var(--ink)}
+  .sources{color:var(--muted);font-size:.92rem;padding-bottom:44px}
+  .sources a{display:inline-block;padding:6px 2px}
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);
+    padding:12px 20px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;
+    max-width:92vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:1fr;gap:26px}
+    .steps{grid-template-columns:1fr}
+    .split{grid-template-columns:1fr}
+    .price-box{grid-template-columns:1fr;text-align:left}
+    .price-big{text-align:left}
+    .pay-grid{grid-template-columns:1fr}
+    .pay-box{padding:22px}
+    .cta-row .btn{flex:1 1 100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .toast{transition:none}
+  }
+
+  /* ---------- Formulario de alta del negocio ---------- */
+  .alta-box{background:var(--surface);border:2px solid var(--teal);border-radius:26px;padding:28px;box-shadow:var(--shadow)}
+  .alta-box h2{margin-bottom:8px}.alta-intro{color:var(--muted);margin:0 0 20px;max-width:42em}.alta-intro strong{color:var(--ink)}
+  .alta-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.alta-field{display:flex;flex-direction:column;gap:6px}.alta-field.full{grid-column:1/-1}
+  .alta-field label{font-weight:800}.alta-field small{color:var(--muted);font-weight:600}
+  .alta-field input,.alta-field select,.alta-field textarea{width:100%;min-height:52px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:12px 14px;font:inherit}
+  .alta-field textarea{min-height:84px;resize:vertical}.alta-field input:focus,.alta-field select:focus,.alta-field textarea:focus{outline:3px solid var(--sun);border-color:var(--teal)}
+  .alta-photo-note{background:var(--surface2);border-radius:16px;padding:16px;font-weight:600;margin:18px 0}.alta-error{display:none;background:#fde8e0;color:#8a2b12;border-radius:14px;padding:14px 16px;font-weight:700;margin:16px 0}
+  @media (prefers-color-scheme:dark){.alta-error{background:#4a2115;color:#ffd9cc}}
+  .alta-error.show{display:block}.alta-code{background:var(--surface2);border:2px solid var(--sun);border-radius:18px;padding:16px}.alta-code label{font-size:1.15rem}.alta-code input{font-size:1.1rem;font-weight:700}
+  .alta-submit{width:100%;min-height:60px;font-size:1.08rem;margin-top:6px}
+  @media (max-width:640px){.alta-grid{grid-template-columns:1fr}.alta-box{padding:22px 18px}}
+</style>
+</head>
+<body>
+
+<!-- ================= VISTA NEGOCIO ================= -->
+<main id="view-pitch">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <img class="brand-logo" src="assets/logo-mesas-libres-hoy.webp" alt="Logo de Mesas Libres Hoy y comida para llevar" width="900" height="771" />
+        <h1>Tu negocio en la lista de <span class="hl">hoy</span> de Almería.</h1>
+        <p class="lede"><strong>No es solo reserva de mesas: es publicidad para tu negocio</strong> en la app de hostelería de la provincia, con una diferencia clara: lo que publicas es <strong>real y de hoy</strong>. Nada de «mesa libre todo el día» puesto por defecto y olvidado: publicas un <strong>estado que caduca</strong> —mesa ahora, hoy mediodía, hoy noche, para llevar ahora—, el cliente te encuentra buscando <strong>por momento y necesidad</strong>, y te reserva o te pide por <strong>WhatsApp ya pre-rellenado</strong>, solo con su nombre y su teléfono. Sin registro, sin instalar nada y sin comisiones.</p>
+        <div class="who" aria-label="Para quién es">
+          <span>Bares</span><span>Restaurantes</span><span>Cafeterías</span>
+          <span class="hot">Comida para llevar: pollos asados, pizzerías, comida casera</span>
+          <span>Solo negocios locales de Almería</span>
+        </div>
+        <ul class="publi-points">
+          <li><strong>Publicar en 30 segundos:</strong> tres toques, foto de tu menú si quieres, y tu estado de hoy está visible. Y caduca solo.</li>
+          <li><strong>Ficha mínima que convierte:</strong> foto, zona, menú de hoy con precio final y botones grandes de WhatsApp y «cómo llegar». Nada más estorbando.</li>
+          <li><strong>Contador de valor:</strong> cada semana ves cuánta gente pulsó para reservarte, pedirte o llegar a tu puerta. Sin fe: con números.</li>
+          <li><strong>Kit de alta físico y digital:</strong> cartel con QR para tu puerta y tu barra, pegatina y enlace listo para tu bio de Instagram y tu ficha de Google.</li>
+        </ul>
+        <figure class="kit-photo">
+          <img src="assets/kit-fisico-digital.jpg" alt="Foto del kit de alta de Mesas Libres Hoy en un bar: cartel impreso con código QR en la puerta de cristal, pegatina redonda en el cristal y una mano con un móvil mostrando el enlace" width="1920" height="1280" loading="lazy" />
+          <figcaption>Tu kit al darte de alta: cartel con QR en la puerta, pegatina en el cristal y enlace listo en el móvil.</figcaption>
+        </figure>
+        <div class="cta-row">
+          <a class="btn btn-wa" href="#pago">Pagar 19 € y apuntar mi negocio</a>
+          <a class="btn btn-ghost" href="#como-funciona">Ver cómo funciona</a>
+        </div>
+        <p class="price-note"><strong>Un solo plan: 19 €/mes IVA incluido, sin alta, sin permanencia y sin comisión.</strong> Los primeros negocios de cada zona entran como <strong>fundadores con el precio bloqueado 12 meses</strong>. No hay mes gratis: pagas tu primer mes, recibes tu código de activación y pruebas en serio.</p>
+      </div>
+
+      <div class="mock" aria-label="Ejemplo de ficha en Mesas Libres Hoy">
+        <span class="mock-tag">Así se ve tu ficha mínima</span>
+        <h3>Bar La Terraza</h3>
+        <p class="where">Aguadulce · Paseo marítimo · terraza</p>
+        <p class="fresh"><span class="seal">✓ Local de Almería verificado</span> Actualizado hace 12 min</p>
+        <div class="state-line"><span id="demo-state">Hoy noche · 2 mesas libres para 2–4 personas</span><small id="demo-expiry">Caduca al terminar el servicio de noche. Si se llena, tocas «Completo» y desaparece.</small></div>
+        <div class="meta">
+          <span class="pill">Menú y carta</span>
+          <span class="pill takeaway">También comida para llevar</span>
+          <span class="pill">Abierto hoy hasta las 23:30</span>
+        </div>
+        <div class="menu">
+          <div class="menu-head"><span>Menú de hoy · precio final</span><span class="price">12 €</span></div>
+          <p>Primero: ensalada mixta o sopa del día · Segundo: pollo al ajillo o merluza a la plancha · Postre, pan y bebida incluidos. Alérgenos: pregunta en el local.</p>
+        </div>
+        <div class="mock-actions" aria-hidden="true">
+          <span class="main">Reservar por WhatsApp</span><span>Pedir para llevar</span><span>Cómo llegar</span>
+        </div>
+        <div class="chat">
+          <b>Mensaje que te llega, ya pre-rellenado</b>
+          <span id="demo-chat">Hola, soy Carmen. Quiero mesa hoy noche para 3 personas a las 21:00. Mi teléfono es el 6XX XXX XXX. Vengo de Mesas Libres Hoy.</span> <span class="tick">✓✓</span>
+        </div>
+        <p class="demo-label">Pruébalo: toca un estado</p>
+        <div class="state-btns" role="group" aria-label="Estados que caducan">
+          <button type="button" data-demo="ahora" aria-pressed="false">Mesa ahora</button>
+          <button type="button" data-demo="mediodia" aria-pressed="false">Hoy mediodía</button>
+          <button type="button" data-demo="noche" aria-pressed="true">Hoy noche</button>
+          <button type="button" data-demo="llevar" aria-pressed="false">Para llevar ahora</button>
+          <button type="button" data-demo="completo" aria-pressed="false">Completo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <section class="wrap" id="ejemplo-para-llevar">
+    <h2>Y también así: ejemplo de comida para llevar</h2>
+    <p class="sub">No todo es reservar mesa. Si tu negocio es de comida para llevar —pollos asados, menú del día, comida casera—, tu ficha se ve así y el cliente te pide para recoger, sin comisiones.</p>
+    <div class="mock" aria-label="Ejemplo de ficha de comida para llevar en Mesas Libres Hoy">
+      <span class="mock-tag">Ejemplo: comida para llevar</span>
+      <h3>Pollos y Menú La Casa</h3>
+      <p class="where">La Gangosa, Vícar · Comida preparada para llevar</p>
+      <p class="fresh"><span class="seal">✓ Local de Almería verificado</span> Actualizado hoy</p>
+      <div class="state-line"><span>Para llevar ahora · Recogida hoy de 12:30 a 15:00</span><small>Publicas tus platos y tu hora límite; el estado caduca solo al terminar el servicio.</small></div>
+      <div class="meta">
+        <span class="pill takeaway">Comida para llevar</span>
+        <span class="pill">Menú de hoy</span>
+        <span class="pill">Paga al recoger</span>
+      </div>
+      <div class="menu">
+        <div class="menu-head"><span>Hoy para recoger · precio final</span><span class="price">desde 9 €</span></div>
+        <p>Pollo asado entero con patatas · Medio pollo con ensalada · Menú del día para llevar: primero, segundo, pan y postre. Alérgenos: pregunta en el local.</p>
+      </div>
+      <div class="mock-actions" aria-hidden="true">
+        <span class="main">Pedir por WhatsApp</span><span>Llamar para pedir</span><span>Cómo llegar</span>
+      </div>
+      <div class="chat">
+        <b>Pedido que te llega, ya pre-rellenado</b>
+        <span>Hola, soy Carmen. Quiero para llevar 1 pollo asado con patatas y 1 menú del día. Lo recojo hoy a las 14:00. Mi teléfono es el 6XX XXX XXX. Vengo de Mesas Libres Hoy.</span> <span class="tick">✓✓</span>
+      </div>
+      <p class="sub" style="margin:14px 0 0">Tú confirmas el pedido por tu WhatsApp de siempre —o por llamada si tu negocio solo atiende llamadas— y el cliente <strong>paga al recoger</strong> en tu local. Sin registro, sin instalar nada y sin comisión por pedido.</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="buscar">
+    <h2>El cliente busca por momento y necesidad</h2>
+    <p class="sub">Nadie entra a mirar un directorio eterno. Entra porque tiene hambre ahora, sale del trabajo o busca menú cerca. Por eso el cliente empieza por su momento, no por tu nombre:</p>
+    <div class="moments" aria-label="Formas de buscar">
+      <span>Ahora cerca de mí</span><span>Menú del día hoy</span><span>Para llevar ahora</span>
+      <span>Terraza</span><span>Abierto ahora</span><span>Por barrio o pueblo</span>
+    </div>
+    <p class="sub" style="margin-bottom:0">Y dentro de cada momento ve primero lo <strong>fresco y confirmado hoy</strong>, en su zona. No se vende la primera posición: quien paga lo mismo que tú no te pasa por pagar más. Tu trabajo es solo uno: que tu estado de hoy esté al día.</p>
+  </section>
+
+  <section class="wrap" id="como-funciona">
+    <h2>Publicar en 30 segundos, en 3 pasos</h2>
+    <p class="sub">Sin registros, sin contraseñas complicadas y sin instalar nada. Si sabes mandar un WhatsApp, sabes publicar tu estado de hoy.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Pagas tu cuota: 19 € IVA incluido</h3>
+        <p>Por <strong>Bizum al 677 415 102</strong> o con <strong>PayPal</strong>, con los botones de abajo. En el concepto pon el nombre de tu negocio. <strong>Sin pago no hay alta y no hay mes gratis:</strong> es una prueba con compromiso, no fichas muertas. Sin permanencia: renuevas mes a mes solo si te compensa.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Recibes tu código y tu kit</h3>
+        <p>Me avisas por <strong>WhatsApp al 677 415 102</strong>, compruebo el pago y te envío tu <strong>código de activación</strong> para un mes. Con él publicas tú mismo. Y te preparo tu <strong>kit de alta</strong>: cartel con QR, pegatina y enlace para tu bio de Instagram y tu ficha de Google.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Publicas tu estado de hoy</h3>
+        <p>En <strong>30 segundos</strong>: eliges estado, mesas o platos, y listo. Foto del menú con la cámara o «igual que ayer» cambiando un plato. El cliente te escribe con el <strong>mensaje ya pre-rellenado</strong>, tú confirmas por tu WhatsApp de siempre y paga en tu local o al recoger.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="estados">
+    <h2>Estados que caducan, no «todo el día» por defecto</h2>
+    <p class="sub">Un «mesa libre todo el día» permanente no significa nada y el cliente deja de creerlo. Aquí cada estado tiene su momento y <strong>caduca solo</strong> al terminar el servicio. «Todo el día» queda solo como excepción para bares de paso y cafeterías, nunca como estado por defecto.</p>
+    <div class="state-list">
+      <div><b>Mesa ahora</b><span>Hay sitio en este momento · caduca al acabar el servicio</span></div>
+      <div><b>Hoy mediodía</b><span>Mesas y menú del día · caduca tras el mediodía</span></div>
+      <div><b>Hoy noche</b><span>Mesas para cenar · caduca al cerrar la noche</span></div>
+      <div><b>Para llevar ahora</b><span>Pedidos para recoger · con tu hora límite</span></div>
+      <div><b>Menú del día hoy</b><span>Tu menú de hoy con precio final · caduca mañana</span></div>
+      <div><b>Completo</b><span>Un toque y dejas de recibir reservas al instante</span></div>
+    </div>
+    <p class="sub" style="margin:20px 0 0">Si un día no confirmas nada, tu ficha pasa a <strong>«sin confirmar hoy»</strong>: no se presenta como disponible lo que nadie ha confirmado. Mejor menos fichas frescas que muchas muertas.</p>
+  </section>
+
+  <section class="wrap" id="ficha">
+    <h2>Ficha mínima que convierte, con confianza y frescura</h2>
+    <p class="sub">En la primera pantalla solo va lo que hace decidir en segundos. Lo demás —carta completa, oferta puntual— va detrás, sin estorbar.</p>
+    <div class="split">
+      <div class="panel">
+        <h3>Lo que ve el cliente</h3>
+        <ul class="checklist">
+          <li><strong>Foto real</strong> de tu local o de tu plato, zona o barrio y tipo: bar, tapas, menú, terraza, para llevar.</li>
+          <li><strong>Estado de hoy</strong> con mesas o platos y <strong>hora de última actualización</strong>: «actualizado hace 12 min».</li>
+          <li><strong>Menú de hoy con precio final</strong> y oferta solo si la hay de verdad.</li>
+          <li><strong>Botones grandes:</strong> reservar por WhatsApp, pedir para llevar y cómo llegar.</li>
+          <li>Si ofreces comida para llevar, sale marcado <strong>«También comida para llevar»</strong>. Si no, no sale.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Confianza y frescura</h3>
+        <ul class="checklist">
+          <li><strong>Sello «local de Almería verificado»</strong>: te conocemos en persona o por llamada de verificación. Solo negocios locales, sin multinacionales.</li>
+          <li><strong>Precios finales</strong> en el menú y aviso de alérgenos: «pregunta en el local».</li>
+          <li><strong>La reserva la confirmas tú</strong> por WhatsApp: nadie se sienta en una mesa que no has confirmado.</li>
+          <li><strong>Mensaje pre-rellenado y ordenado</strong>: nombre, personas, hora y teléfono, con «Vengo de Mesas Libres Hoy» para que sepas de dónde viene cada cliente.</li>
+          <li>El cliente es <strong>tuyo</strong>: te escribe a tu número, sin intermediario que se quede la relación.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="contador">
+    <h2>Contador de valor para tu local</h2>
+    <p class="sub">No tienes que creerte nada: cada semana recibes tu resumen con los clics que ha generado tu ficha. Así decides renovar con números, no con fe. Ejemplo de resumen semanal:</p>
+    <div class="value-grid" aria-label="Ejemplo de resumen semanal">
+      <div class="value-stat"><b>23</b><span>pulsaron reservar o pedir por WhatsApp</span></div>
+      <div class="value-stat"><b>6</b><span>pulsaron para llamarte</span></div>
+      <div class="value-stat"><b>11</b><span>pulsaron «cómo llegar»</span></div>
+      <div class="value-stat"><b>5</b><span>días con tu estado publicado</span></div>
+    </div>
+    <p class="sub" style="margin-bottom:0">Haz la cuenta: <strong>una sola mesa de dos o dos pedidos para llevar al mes ya pagan la cuota de 19 €/mes IVA incluido</strong>. El resumen te llega por WhatsApp solo si nos diste permiso, y puedes pedir la baja respondiendo <strong>BAJA</strong>.</p>
+  </section>
+
+  <section class="wrap" id="kit">
+    <h2>Kit físico y digital de alta</h2>
+    <p class="sub">Al darte de alta no te dejamos solo con una ficha: te llevas las herramientas para que tus propios clientes entren en la lista de hoy. Tú nos traes clientes desde tu puerta y nosotros te damos escaparate en la provincia.</p>
+    <div class="kit-grid">
+      <div>
+        <img src="assets/cartel-qr.png" alt="Cartel de Mesas Libres Hoy con código QR para escanear y reservar mesa en dos toques" loading="lazy" />
+        <div class="cta-row" style="justify-content:center;margin-top:16px">
+          <a class="btn btn-ghost" href="assets/cartel-qr.png" download="cartel-qr-mesas-libres-hoy.png">Descargar cartel QR</a>
+        </div>
+      </div>
+      <div>
+        <ul class="checklist">
+          <li><strong>Cartel con QR</strong> para tu puerta, tu barra y tus mesas: «Mira el menú de hoy y pide por WhatsApp».</li>
+          <li><strong>Pegatina «Estamos en Mesas Libres Hoy»</strong> para el cristal, junto a tus horarios.</li>
+          <li><strong>Enlace listo para tu bio de Instagram</strong>, directo a tu ficha de hoy.</li>
+          <li><strong>Enlace para tu ficha de Google</strong>, para que quien te encuentra allí reserve o pida en un toque.</li>
+          <li><strong>Texto listo para compartir</strong> por WhatsApp con tus clientes de siempre, solo a quien te dio permiso.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="wrap" id="kit-descargable">
+    <h2>Tu kit listo para descargar y enviar</h2>
+    <p class="sub">Aquí lo tienes todo, sin pedirlo a nadie: descarga, imprime o copia y pega. El QR lleva a la página de clientes para reservar y pedir.</p>
+    <div class="cta-row" style="flex-wrap:wrap;gap:12px">
+      <a class="btn" href="assets/cartel-qr-kit.pdf" download>⬇️ Cartel QR para imprimir (PDF)</a>
+      <a class="btn btn-ghost" href="assets/cartel-qr-kit.png" download>⬇️ Cartel QR (foto PNG)</a>
+      <a class="btn" href="assets/pegatina-estamos-en-mesas-libres-hoy.pdf" download>⬇️ Pegatina para el cristal (PDF)</a>
+      <a class="btn btn-ghost" href="assets/pegatina-estamos-en-mesas-libres-hoy.png" download>⬇️ Pegatina (foto PNG)</a>
+    </div>
+    <div style="display:grid;gap:16px;margin-top:22px">
+      <div><h3>Para tu bio de Instagram</h3>
+      <p id="kit-bio">🍽️ Reserva mesa o pide para llevar hoy 👇 https://mesaslibresalmeria.github.io/mesas-libres-hoy-paginas/clientes/</p>
+      <button class="btn btn-ghost" type="button" data-copy="kit-bio">Copiar texto y enlace de Instagram</button></div>
+      <div><h3>Para tu ficha de Google</h3>
+      <p id="kit-google">Reserva tu mesa o pide comida para llevar hoy en Mesas Libres Hoy, con al menos 30 minutos de antelación. Te confirmamos por WhatsApp: https://mesaslibresalmeria.github.io/mesas-libres-hoy-paginas/clientes/</p>
+      <button class="btn btn-ghost" type="button" data-copy="kit-google">Copiar texto para Google</button></div>
+      <div><h3>Para compartir por WhatsApp</h3>
+      <p id="kit-wa">Hola 👋 Ya estamos en Mesas Libres Hoy. Mira nuestras mesas libres y la comida para llevar de hoy y reserva o pide en dos toques: https://mesaslibresalmeria.github.io/mesas-libres-hoy-paginas/clientes/ Solo te escribimos porque nos diste permiso; responde BAJA si no quieres más avisos.</p>
+      <button class="btn btn-ghost" type="button" data-copy="kit-wa">Copiar texto para WhatsApp</button></div>
+    </div>
+    <p class="sub" id="kit-copiado" role="status" aria-live="polite"></p>
+  </section>
+<script>
+document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){
+  var t=document.getElementById(b.getAttribute("data-copy")).innerText;
+  function ok(){document.getElementById("kit-copiado").textContent="✅ Copiado. Pégalo donde quieras.";}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok).catch(function(){fallback();});}else{fallback();}
+  function fallback(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok();}catch(e){}ta.remove();}
+});});
+</script>
+
+  <section class="wrap" id="zona">
+    <h2>Así crecemos en tu zona, paso a paso</h2>
+    <p class="sub">No lanzamos «toda la provincia» con dos fichas por pueblo. Entramos <strong>zona a zona</strong>, con densidad de locales vecinos, y no abrimos la siguiente hasta que la tuya funciona.</p>
+    <div class="launch-rows">
+      <article>
+        <h3>Puerta a puerta presencial</h3>
+        <p>El primer contacto es <strong>en persona y en hora valle</strong>, nunca en pleno servicio: demo de dos minutos en el móvil y, si te encaja y pagas, alta hecha en el momento con tu foto, tu menú y tu WhatsApp.</p>
+      </article>
+      <article>
+        <h3>WhatsApp solo con permiso</h3>
+        <p>Nada de mensajes en frío a números sacados de un directorio. Te escribimos por WhatsApp <strong>solo si nos diste permiso o nos escribiste tú primero</strong>, para cerrar el alta, mandarte tu ficha y tu resumen semanal. Baja fácil respondiendo <strong>BAJA</strong>.</p>
+      </article>
+      <article>
+        <h3>Recomendación entre vecinos</h3>
+        <p>Cada negocio fundador puede <strong>recomendar a otro local de su calle o su zona</strong>. Cuantos más vecinos frescos haya en tu zona, más clientes entran a mirar la lista de hoy. Y tu recomendado, si quedan plazas de fundador en su zona, entra con el <strong>precio bloqueado 12 meses</strong>.</p>
+      </article>
+      <article>
+        <h3>Alianzas locales desde el día uno</h3>
+        <p>Sumamos aliados de aquí para difundir cada zona: <strong>asociaciones de hostelería y de comerciantes, ayuntamiento y turismo local, mercados y proveedores</strong> que ya visitan vuestros bares cada día. Sin patrocinios abstractos: difusión útil para los locales de la zona.</p>
+      </article>
+      <article>
+        <h3>Contenido diario útil, no publicidad</h3>
+        <p>Cada día publicamos lo que el cliente quiere saber: <strong>menús de hoy, mesas libres esta noche, qué hay para llevar</strong>, en vídeo corto grabado en el local y con tu permiso. Contenido que se mira porque sirve, enlazando a tu ficha.</p>
+      </article>
+      <article>
+        <h3>Distribución donde se decide</h3>
+        <p>El QR y la lista de hoy llegan a donde la gente decide dónde comer: <strong>los propios locales, hoteles y apartamentos turísticos, oficinas y polígonos</strong> a la hora del menú, universidad y hospital, grupos locales con permiso de sus administradores y prensa y radio comarcal.</p>
+      </article>
+      <article>
+        <h3>Lista de clientes solo con permiso</h3>
+        <p>Quien quiere, pide «avísame del menú del día y las mesas libres en mi zona». Esa lista nace <strong>solo con permiso</strong>, segmentada por zona, con pocos avisos y baja en cada envío. Nadie recibe nada que no haya pedido: ni tus clientes, ni tú.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" id="pago">
+    <div class="price-box">
+      <div>
+        <h2>Un solo plan, sin letra pequeña</h2>
+        <p><strong>19 €/mes IVA incluido, sin alta, sin permanencia y sin comisión</strong> por reserva ni por pedido. Es una <strong>prueba con compromiso</strong>: no hay mes gratis que llene la lista de fichas muertas. Pagas tu primer mes, recibes tu código de activación, publicas tus estados y tu contador te dice si renuevas. La renovación es mes a mes, nunca automática. Y si entras entre los primeros de tu zona, eres <strong>fundador: 19 €/mes IVA incluido bloqueados durante 12 meses</strong>, a cambio de publicar tus estados y contarnos cómo te va.</p>
+      </div>
+      <div class="price-big">19 €<small>al mes · IVA incluido · sin alta · sin permanencia · sin comisión</small></div>
+    </div>
+
+    <div class="pay-box" aria-label="Formas de pago">
+      <h3>Paga tu cuota como prefieras</h3>
+      <p class="pay-sub">19 €/mes IVA incluido, sin alta, sin permanencia y sin comisión. <strong>El alta empieza con el pago:</strong> no se puede apuntar solo escribiendo por WhatsApp y no hay mes gratis. En el concepto del pago pon el nombre de tu negocio, y después avísame por WhatsApp para darte tu código de activación y preparar tu kit.</p>
+      <div class="pay-grid">
+        <div class="pay-card">
+          <div class="pay-name">Bizum</div>
+          <p>Envía 19 € (IVA incluido) desde la app de tu banco a este número:</p>
+          <div class="pay-number">677 415 102</div>
+          <button class="btn btn-bizum" id="copy-bizum" type="button">Copiar número para Bizum</button>
+        </div>
+        <div class="pay-card">
+          <div class="pay-name">PayPal</div>
+          <p>Paga con tu cuenta de PayPal o con tarjeta, en la página segura de PayPal:</p>
+          <div class="pay-number">19 €/mes IVA incluido</div>
+          <a class="btn btn-paypal" href="https://www.paypal.com/ncp/payment/QVAH927PA2NVE" target="_blank" rel="noopener">Pagar con PayPal</a>
+        </div>
+      </div>
+      <p class="pay-after">¿Ya has pagado y tienes tu código? <a href="#alta">Rellena los datos de tu negocio aquí</a> y se enviarán por WhatsApp a David.</p>
+    </div>
+  </section>
+
+
+  <section class="wrap" id="alta">
+    <div class="alta-box">
+      <h2>Rellena los datos de tu negocio</h2>
+      <p class="alta-intro">¿Ya has pagado tus <strong>19 €/mes IVA incluido</strong> y David te ha dado tu <strong>código de activación</strong>? Rellena esto y pulsa el botón verde: se abrirá WhatsApp con todos tus datos escritos para enviarlos a David. <strong>Sin pago previo y sin código no se publica ningún negocio.</strong></p>
+      <form id="alta-form" novalidate>
+        <div class="alta-grid">
+          <div class="alta-field full alta-code"><label for="alta-codigo">🔑 Tu código de activación *</label><input id="alta-codigo" name="codigo" required placeholder="Pega aquí el código que te ha dado David"><small>Es el código que David te envió tras comprobar tu pago. Sin código válido no se publica tu negocio.</small></div>
+          <div class="alta-field"><label for="alta-nombre">Nombre del negocio *</label><input id="alta-nombre" name="nombre" required autocomplete="organization" placeholder="Ej.: Bar La Plaza"></div>
+          <div class="alta-field"><label for="alta-pueblo">Pueblo o localidad *</label><input id="alta-pueblo" name="pueblo" required placeholder="Ej.: Vícar"></div>
+          <div class="alta-field full"><label for="alta-direccion">Dirección completa *</label><input id="alta-direccion" name="direccion" required autocomplete="street-address" placeholder="Calle, número, código postal y localidad"></div>
+          <div class="alta-field"><label for="alta-whatsapp">WhatsApp del negocio *</label><input id="alta-whatsapp" name="whatsapp" required inputmode="tel" autocomplete="tel" placeholder="Ej.: 612 345 678"><small>El número donde recibirás las reservas y pedidos.</small></div>
+          <div class="alta-field"><label for="alta-contacto">¿Cómo te contactan los clientes? *</label><select id="alta-contacto" name="contacto" required><option value="Solo WhatsApp">Solo WhatsApp</option><option value="Solo llamadas">Solo llamadas</option><option value="Llamadas y WhatsApp">Llamadas y WhatsApp</option></select><small>Elige cómo quieres recibir las reservas y pedidos.</small></div>
+          <div class="alta-field full"><label for="alta-mesas">Mesas libres y horarios *</label><textarea id="alta-mesas" name="mesas" required placeholder="Ej.: 3 mesas hoy mediodía 13:00–15:00 y 2 mesas hoy noche 20:30–22:00"></textarea></div>
+          <div class="alta-field"><label for="alta-oferta">Oferta</label><input id="alta-oferta" name="oferta" placeholder="Ej.: Café gratis con el menú"></div>
+          <div class="alta-field"><label for="alta-llevar">¿Comida para llevar?</label><select id="alta-llevar" name="paraLlevar"><option value="No">No</option><option value="Sí">Sí</option></select></div>
+          <div class="alta-field full"><label for="alta-menu">Menú del día o carta</label><textarea id="alta-menu" name="menu" placeholder="Escribe el menú y su precio final, si lo tienes"></textarea></div>
+          <div class="alta-field"><label for="alta-foto">Foto de tu negocio o logo</label><input id="alta-foto" name="foto" type="file" accept="image/*"><small>Elige la foto aquí para tenerla localizada.</small></div>
+        </div>
+        <p class="alta-photo-note">📷 Importante con la foto: el navegador no puede adjuntarla solo al WhatsApp. Al abrirse el chat con David, toca el clip 📎 (o el +) y adjunta esa misma foto antes de enviar. Si no tienes foto, no pasa nada: envía los datos y David te ayuda.</p>
+        <p class="alta-error" id="alta-error" role="alert"></p>
+        <button class="btn btn-wa alta-submit" type="submit">Enviar mis datos por WhatsApp a David</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="wrap" id="actualizar">
+    <div class="alta-box">
+      <h2>Actualizar mi ficha</h2>
+      <p class="alta-intro">¿Ya estás en Mesas Libres Hoy y hoy cambia algo? Pon tu <strong>código</strong>, marca qué cambia y escribe los datos nuevos. Al pulsar el botón verde se abre WhatsApp con el aviso escrito para <strong>David</strong>: él lo recibe, comprueba tu código y <strong>actualiza tu tarjeta el mismo día</strong>. Así funciona hasta que conectemos la base de datos para que se actualice solo.</p>
+      <form id="actualizar-form" novalidate>
+        <div class="alta-grid">
+          <div class="alta-field full alta-code"><label for="act-codigo">🔑 Tu código de activación *</label><input id="act-codigo" required placeholder="Pega aquí el código que te dio David"><small>Sin código válido no se cambia ninguna ficha.</small></div>
+          <div class="alta-field"><label for="act-nombre">Nombre del negocio *</label><input id="act-nombre" required placeholder="Ej.: Bar La Plaza"></div>
+          <div class="alta-field"><label for="act-dia">Día del cambio</label><input id="act-dia" placeholder="Ej.: hoy, mañana sábado…"></div>
+          <div class="alta-field full"><label>¿Qué cambia? *</label>
+            <label style="display:block;font-weight:400"><input type="checkbox" class="act-tipo" value="Menú de hoy"> 🍽️ Menú de hoy</label>
+            <label style="display:block;font-weight:400"><input type="checkbox" class="act-tipo" value="Horas de mesas libres"> 🪑 Horas de mesas libres</label>
+            <label style="display:block;font-weight:400"><input type="checkbox" class="act-tipo" value="Oferta"> 🎁 Oferta</label>
+            <label style="display:block;font-weight:400"><input type="checkbox" class="act-tipo" value="Comida para llevar"> 🥡 Comida para llevar</label>
+            <label style="display:block;font-weight:400"><input type="checkbox" class="act-tipo" value="Cerrado / completo"> 🚫 Cerrado / completo</label>
+          </div>
+          <div class="alta-field full"><label for="act-detalles">Datos nuevos *</label><textarea id="act-detalles" required placeholder="Ej.: Menú de hoy: lentejas + pollo asado + postre, 12 €. Mesas libres hoy noche 20:30–22:00, 2 mesas. Para llevar hasta las 15:00."></textarea><small>Escribe solo lo que cambia; lo demás queda como estaba.</small></div>
+        </div>
+        <p class="alta-error" id="act-error" role="alert"></p>
+        <button class="btn btn-wa alta-submit" type="submit">Enviar el cambio por WhatsApp a David</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="wrap faq">
+    <h2>Preguntas rápidas</h2>
+    <p class="sub">Lo que suelen preguntar los hosteleros antes de apuntarse.</p>
+    <details>
+      <summary>¿Tengo que poner todos los horarios de mis mesas?</summary>
+      <p>No, pero tampoco vale un «todo el día» puesto y olvidado. Publicas un <strong>estado que caduca</strong>: mesa ahora, hoy mediodía, hoy noche o para llevar ahora, con las mesas o platos que tienes. Tarda 30 segundos y caduca solo al terminar el servicio. «Todo el día» solo queda para bares de paso y cafeterías que de verdad tienen sitio a cualquier hora.</p>
+    </details>
+    <details>
+      <summary>¿Hay mes gratis de prueba?</summary>
+      <p>No. La prueba es <strong>con compromiso</strong>: pagas tu primer mes de 19 € IVA incluido, recibes tu código de activación y publicas tus estados. Así la lista solo tiene negocios de verdad, que es lo que hace que los clientes entren. Sin permanencia: si tu contador de valor no te convence, no renuevas y ya está.</p>
+    </details>
+    <details>
+      <summary>¿Qué es el precio fundador bloqueado 12 meses?</summary>
+      <p>Los primeros negocios de cada zona entran como fundadores y pagan <strong>19 €/mes IVA incluido bloqueados durante 12 meses</strong>, sin alta y sin comisión, a cambio de publicar sus estados y contarnos cómo les va. Las plazas de fundador son por zona: cuando una zona se llena, se cierra.</p>
+    </details>
+    <details>
+      <summary>¿Cómo sabe el cliente que mi mesa sigue libre?</summary>
+      <p>Porque tu estado <strong>caduca</strong> y tu ficha muestra <strong>cuándo la actualizaste</strong>. Si se te llena, tocas «Completo» y desapareces al instante. Si un día no confirmas, sales como «sin confirmar hoy». Y la reserva siempre la confirmas tú por WhatsApp.</p>
+    </details>
+    <details>
+      <summary>¿Qué mensaje me llega del cliente?</summary>
+      <p>Uno ya <strong>pre-rellenado y ordenado</strong>: «Hola, soy Carmen. Quiero mesa hoy noche para 3 personas a las 21:00. Mi teléfono es el… Vengo de Mesas Libres Hoy». Para llevar: qué quiere, hora de recogida y teléfono. Tú solo confirmas, como siempre.</p>
+    </details>
+    <details>
+      <summary>¿Cómo sé si me compensa renovar?</summary>
+      <p>Por tu <strong>contador de valor</strong>: cada semana ves cuántos pulsaron reservar o pedir por WhatsApp, llamarte o «cómo llegar», y cuántos días publicaste. Una mesa de dos o dos pedidos al mes ya pagan la cuota de 19 €/mes IVA incluido.</p>
+    </details>
+    <details>
+      <summary>¿Qué incluye el kit de alta?</summary>
+      <p>Kit físico y digital: <strong>cartel con QR</strong> para puerta, barra y mesas, <strong>pegatina</strong> «Estamos en Mesas Libres Hoy», <strong>enlace para tu bio de Instagram</strong>, enlace para tu ficha de Google y un texto listo para compartir con tus clientes que te dieron permiso.</p>
+    </details>
+    <details>
+      <summary>¿Me vais a mandar WhatsApps sin pedirme permiso?</summary>
+      <p>No. El primer contacto es <strong>presencial, por recomendación de un vecino o porque nos escribes tú</strong>. Por WhatsApp solo te escribimos con tu permiso —tu ficha, tu resumen semanal— y te das de baja respondiendo <strong>BAJA</strong>. Lo mismo con la lista de clientes: solo entra quien lo pide.</p>
+    </details>
+    <details>
+      <summary>¿Y si no tengo mesas, solo comida para llevar?</summary>
+      <p>Perfecto también. Publicas «para llevar ahora» o tu menú del día con precio final, el cliente te pide por WhatsApp qué quiere y a qué hora lo recoge, tú lo confirmas y paga al recoger. No necesitas mesas ni comedor.</p>
+    </details>
+    <details>
+      <summary>¿Cómo pago los 19 €?</summary>
+      <p>Primero pagas por <strong>Bizum al 677 415 102</strong> o con <strong>PayPal</strong>, con los botones de arriba; no hay alta sin pago previo. En el concepto pon el nombre de tu negocio y, una vez pagado, avísame por WhatsApp para darte tu código de activación. Sin permanencia y sin renovación automática: pagas mes a mes solo si quieres seguir.</p>
+    </details>
+    <details>
+      <summary>¿Es para cadenas o multinacionales?</summary>
+      <p>No. Mesas Libres Hoy es solo para <strong>negocios locales de la provincia de Almería</strong>: bares, restaurantes, cafeterías y sitios de comida para llevar de aquí, verificados y con su WhatsApp directo.</p>
+    </details>
+    <details>
+      <summary>¿Quién está detrás?</summary>
+      <p>David, de Asesoría Digital Tecnológica, en Almería, con años de experiencia en hostelería. Te visito en persona en tu zona, te hago la demo en dos minutos y, cuando pagues, te atiendo yo por WhatsApp en el 677 415 102.</p>
+    </details>
+    <div class="cta-row" style="margin-top:26px">
+      <a class="btn btn-wa" href="#pago">Pagar 19 € y apuntarme</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      Mesas Libres Hoy · Asesoría Digital Tecnológica · Provincia de Almería · WhatsApp 677 415 102<br />
+      <a class="david-link" href="#contactos">Soy David · ver mi lista de contactos</a>
+    </div>
+  </footer>
+</main>
+
+<!-- ================= PANEL DE CONTACTOS (DAVID) ================= -->
+<main id="view-contacts" hidden>
+  <div class="wrap panel-head">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h16M6 10v8M18 10v8M9 6.5h6M12 3v3.5"/></svg></span>
+      Mesas Libres Hoy · Panel de David
+    </div>
+    <h1>Puerta a puerta: negocios locales por ciudad</h1>
+    <p class="lede" style="margin-bottom:0">Lista para <strong>visitar en persona, zona a zona y en hora valle</strong>: bares, restaurantes, cafeterías y sitios de comida para llevar, <strong>ordenados por ciudad de la A a la Z</strong>, sin multinacionales. <strong>WhatsApp solo con permiso:</strong> el botón verde se activa cuando marques que el negocio te dio permiso o te escribió primero.</p>
+
+    <div class="howto">
+      <ol>
+        <li><strong>Elige una zona y visita en persona</strong>, en hora valle y nunca en pleno servicio. Demo de dos minutos en tu móvil.</li>
+        <li><strong>Pide permiso:</strong> «¿Te mando por WhatsApp el enlace y cómo quedaría tu ficha?». Solo si dice que sí, marca «Me dio permiso» y se activa su botón de WhatsApp.</li>
+        <li><strong>Pega aquí el enlace</strong> de esta página para negocios: se mete solo en el mensaje. Y marca cada negocio como <strong>visitado</strong> para no repetir. Las marcas duran mientras tengas la página abierta.</li>
+      </ol>
+      <div class="linkbox">
+        <input id="link-input" type="url" inputmode="url" placeholder="Pega aquí tu enlace para negocios (https://…)" aria-label="Enlace para negocios" />
+        <button class="btn btn-teal btn-small" id="copy-msg" type="button">Copiar mensaje tipo</button>
+      </div>
+      <div class="msg-preview" id="msg-preview" aria-live="polite"></div>
+      <div class="tools">
+        <button class="btn btn-ghost btn-small" id="download-csv" type="button">Descargar lista (CSV)</button>
+        <a class="btn btn-ghost btn-small" href="#inicio">Ver la página que ven los negocios</a>
+      </div>
+    </div>
+
+    <p class="count" id="count"></p>
+    <div id="cards"></div>
+
+    <div class="tip">
+      <strong>Consejo para que funcione:</strong> nada de WhatsApp en frío a números de un directorio. Primero la visita en hora valle o la recomendación de un vecino; WhatsApp, solo con permiso, para cerrar y mandar la ficha. Si un negocio te dice que no le interesa, no insistas. Y si alguien responde BAJA, no le escribas más.
+    </div>
+
+    <p class="sources">
+      Teléfonos tomados de los listados públicos de cada negocio y de guías oficiales de turismo (consultados en diciembre de 2026). Si alguno ha cambiado, el propio WhatsApp o la llamada te lo dirá al momento.<br />
+      Fuentes:
+      <a href="https://www.turismodealmeria.org/prepara-tu-viaje/donde-comer/" target="_blank" rel="noopener">Turismo de Almería</a> ·
+      <a href="https://turismoalmeria.com/listado-donde-comer" target="_blank" rel="noopener">Turismo Costa de Almería</a> ·
+      <a href="https://saboresalmeria.com/donde-comer" target="_blank" rel="noopener">Sabores Almería</a> ·
+      <a href="https://turismo.adra.es/donde-comer/" target="_blank" rel="noopener">Turismo de Adra</a> ·
+      <a href="https://turismo.elejido.es/index.php/profesional/material-para-touroperadores-y-agencias-de-viajes/oferta-de-restaurantes/" target="_blank" rel="noopener">Turismo de El Ejido</a> ·
+      <a href="https://www.cabodegata-nijar.com/restaurantes-sanjose/" target="_blank" rel="noopener">Cabo de Gata–Níjar</a> ·
+      <a href="https://www.vera.es/turismo/index.php?accesible=1&amp;familia=1&amp;page=donde_comer&amp;tipo=BARES+Y+RESTAURANTES&amp;ubicacion=PLAYA" target="_blank" rel="noopener">Ayuntamiento de Vera</a> ·
+      <a href="https://www.losyernosperfectos.com/" target="_blank" rel="noopener">Los Yernos Perfectos</a> ·
+      <a href="https://comidasromu.com/" target="_blank" rel="noopener">Comidas Romu</a> ·
+      <a href="https://comidascabrera.com/" target="_blank" rel="noopener">Hermanos Cabrera</a> ·
+      <a href="https://www.laolladelola.com/" target="_blank" rel="noopener">La Olla de la Lola</a> ·
+      <a href="https://www.laestanciamojacar.es/" target="_blank" rel="noopener">La Estancia Mojácar</a>
+    </p>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+
+
+  /* Teléfonos públicos anunciados por cada negocio (diciembre de 2026).
+     zone = zona, place = localidad, addr = dirección o referencia breve. */
+  var BUSINESSES = [
+    // Almería capital
+    {name:"Taberna Nuestra Tierra", zone:"almeria", place:"Almería capital", addr:"Centro histórico", phone:"679897432"},
+    {name:"Jovellanos 16", zone:"almeria", place:"Almería capital", addr:"C. Jovellanos, 16", phone:"660547354"},
+    {name:"Bar Bahía de Palma", zone:"almeria", place:"Almería capital", addr:"Pl. de la Administración Vieja, 1", phone:"661205959"},
+    {name:"Tortillería La Mala", zone:"almeria", place:"Almería capital", addr:"C. Martínez Almagro, 6", phone:"693712202"},
+    {name:"Tony García · Espacio Gastronómico", zone:"almeria", place:"Almería capital", addr:"Av. del Mediterráneo, 281", phone:"673380270"},
+    {name:"Bar La Charka", zone:"almeria", place:"Almería capital", addr:"C. Trajano, 7", phone:"669545421"},
+    {name:"El Tropezón", zone:"almeria", place:"Almería capital", addr:"Plaza Salvador Torres Cartas", phone:"663376904"},
+    {name:"Las Patronas (Almería)", zone:"almeria", place:"Almería capital", addr:"Calle Real, 27 · mexicano", phone:"603450124"},
+
+    // Roquetas y Aguadulce
+    {name:"Restaurante Machu Picchu", zone:"roquetas", place:"Aguadulce", addr:"Av. de Carlos III, 361", phone:"649766113"},
+    {name:"Nuestra Taberna", zone:"roquetas", place:"Aguadulce", addr:"Camino de Torres, 70", phone:"640383547"},
+    {name:"Casa Nostra Beach Bar", zone:"roquetas", place:"Aguadulce", addr:"P.º Marítimo, 94", phone:"644764087"},
+    {name:"Las Patronas (Aguadulce)", zone:"roquetas", place:"Aguadulce", addr:"Paseo de las Acacias, CC 501 · mexicano", phone:"603436969"},
+    {name:"Antojo", zone:"roquetas", place:"Roquetas de Mar", addr:"Mercado Municipal", phone:"610025966"},
+    {name:"Jeito", zone:"roquetas", place:"Aguadulce", addr:"Paseo Marítimo, CC 501", phone:"607220086"},
+    {name:"Cafetería Cervecería Victoria", zone:"roquetas", place:"Roquetas de Mar", addr:"Av. Mariano Hernández, 72", phone:"625649826"},
+    {name:"Cafetería Real", zone:"roquetas", place:"Roquetas de Mar", addr:"Av. Juan Carlos I, 71", phone:"675335122"},
+
+    // El Ejido, Almerimar y Adra
+    {name:"Bodeboka Gastrobar", zone:"poniente", place:"El Ejido", addr:"C. Murgis, 12", phone:"623044375"},
+    {name:"Tertulia Café Bar", zone:"poniente", place:"El Ejido", addr:"C. Divina Infantita, 10", phone:"670641334"},
+    {name:"Bianco Café", zone:"poniente", place:"El Ejido", addr:"Centro", phone:"654654255"},
+    {name:"Chiringuito Flamingo", zone:"poniente", place:"Almerimar", addr:"Paseo de Levante", phone:"607476636"},
+    {name:"La Yaya", zone:"poniente", place:"Almerimar", addr:"Zona del puerto deportivo", phone:"660309639"},
+    {name:"Bar La Orilla", zone:"poniente", place:"Almerimar", addr:"Junto al puerto", phone:"650800703"},
+    {name:"Bar Restaurante Avanti", zone:"poniente", place:"Adra", addr:"Carr. de Almería, 35", phone:"680638549"},
+    {name:"Casa Oli", zone:"poniente", place:"Adra", addr:"Restaurante", phone:"609145918"},
+    {name:"La Pulpera", zone:"poniente", place:"Adra", addr:"Bar de tapas", phone:"692667343"},
+
+    // San José y Cabo de Gata
+    {name:"Restaurante Puerta del Mar", zone:"nijar", place:"San José", addr:"Calle San José, 26", phone:"687202778"},
+    {name:"Taberna Mezés", zone:"nijar", place:"San José", addr:"C. Correo, 18", phone:"625801702"},
+    {name:"Restaurante Xexo", zone:"nijar", place:"San José", addr:"Calle Curry, 6", phone:"681881190"},
+    {name:"La Palmera Mercado", zone:"nijar", place:"San José", addr:"C. Correo", phone:"683310089"},
+    {name:"4 Nudos", zone:"nijar", place:"San José", addr:"Club Náutico, C. del Puerto", phone:"620938160"},
+    {name:"Las Barcas", zone:"nijar", place:"Las Negras", addr:"C. Pescador, 50 · paseo marítimo", phone:"637400454"},
+    {name:"Manduka Beach Club", zone:"nijar", place:"Las Negras", addr:"Calle Pescador, 63", phone:"671918398"},
+    {name:"Socorrito", zone:"nijar", place:"Las Negras", addr:"C. Cantos Rodados", phone:"646386094"},
+    {name:"Los Tarahis", zone:"nijar", place:"Agua Amarga", addr:"Restaurante", phone:"678626843"},
+
+    // Mojácar
+    {name:"Marcelo Entre Tapas", zone:"mojacar", place:"Mojácar", addr:"Pl. Estrella del Cantal, 261", phone:"673744249"},
+    {name:"Bellini Bistró & Focaccia", zone:"mojacar", place:"Mojácar", addr:"P.º del Mediterráneo, 87", phone:"684733213"},
+    {name:"La Bohemia", zone:"mojacar", place:"Mojácar", addr:"P.º del Mediterráneo, 8", phone:"632169552"},
+    {name:"Cheers Mojácar", zone:"mojacar", place:"Mojácar", addr:"P.º del Mediterráneo, 199", phone:"643664077"},
+    {name:"Samsara Beach Club", zone:"mojacar", place:"Mojácar", addr:"P.º del Mediterráneo, 149", phone:"674665806"},
+    {name:"Solana Beach", zone:"mojacar", place:"Mojácar", addr:"Calle Lance Nuevo, 25", phone:"632727851"},
+    {name:"Smokie Madriz", zone:"mojacar", place:"Mojácar", addr:"P.º del Mediterráneo, 237", phone:"611334597"},
+
+    // Vera y Garrucha
+    {name:"Regio Mediterránea", zone:"vera", place:"Vera", addr:"Pasaje Neptuno, 4 · anuncia WhatsApp", phone:"615771500"},
+    {name:"Maraú Beach Club", zone:"vera", place:"Vera", addr:"Avda. del Descubrimiento, Puerto Rey", phone:"671580340"},
+    {name:"A Toda Vela", zone:"vera", place:"Vera Playa", addr:"Avda. Tortuga Boba, 1", phone:"670448176"},
+    {name:"El Cenachero", zone:"vera", place:"Vera Playa", addr:"Paseo Marítimo, Urb. Mar y Cielo", phone:"648002109"},
+    {name:"Armony Beach Club", zone:"vera", place:"Vera Playa", addr:"C. Delfín, 1", phone:"617745021"},
+    {name:"Mohana Vera Playa", zone:"vera", place:"Vera Playa", addr:"C. Delfín, 1 · junto al Hotel Zimbali", phone:"678642856"},
+    {name:"Chiringuito La Caracola", zone:"vera", place:"Vera Playa", addr:"Av. Maricielo", phone:"607804547"},
+    // Comida para llevar (locales, con móvil/WhatsApp)
+    {name:"Iván Comida Casera para Llevar", place:"Adra", addr:"C. Méjico, 1", phone:"624009200", kind:"Comida para llevar"},
+    {name:"Asador Hermanos Cabrera", place:"Aguadulce", addr:"Pollos asados y comida casera · reparte Aguadulce, El Parador y Vícar", phone:"640531435", kind:"Comida para llevar"},
+    {name:"Comidas Romu", place:"Aguadulce", addr:"Calle Encinar, 18 · comida casera, anuncia WhatsApp", phone:"616634762", kind:"Comida para llevar"},
+    {name:"Los Yernos Perfectos II", place:"Aguadulce", addr:"Av. de Carlos III, 413 · pollos asados y comida casera", phone:"625973579", kind:"Comida para llevar"},
+    {name:"Asador de Pollos Virgen del Carmen", place:"Almería capital", addr:"C. Mercurio, 61 · pollo asado y raciones caseras", phone:"641184557", kind:"Comida para llevar"},
+    {name:"Churrería, Pollos y Comida para Llevar San Antonio", place:"Almería capital", addr:"C. Zurgena, 2", phone:"639630108", kind:"Comida para llevar"},
+    {name:"La Juaida", place:"Almería capital", addr:"Calle Juan Lirola, 12 · comida casera, pedidos por WhatsApp", phone:"614424705", kind:"Comida para llevar"},
+    {name:"La Olla de la Lola", place:"Almería capital", addr:"Comida casera y pollos asados para llevar", phone:"664025887", kind:"Comida para llevar"},
+    {name:"Gurmán Comida para Llevar · Asador", place:"El Ejido", addr:"C. Puerto Rico, 34 · pollos asados", phone:"619564301", kind:"Comida para llevar"},
+    {name:"La Estancia", place:"Mojácar", addr:"Parque Comercial Mojácar, C. Duende, 1 · parrilla argentina con comida para llevar", phone:"654562449", kind:"Comida para llevar"},
+    {name:"LindeMar", place:"Roquetas de Mar", addr:"Av. Reino de España, 76 · comida casera para llevar", phone:"648099493", kind:"Comida para llevar"},
+    {name:"Los Yernos Perfectos", place:"Roquetas de Mar", addr:"Av. de Roquetas de Mar, 234 · pollos asados y comida casera", phone:"665090347", kind:"Comida para llevar"},
+    {name:"Casa Antonia", place:"Vera", addr:"Avda. Maricielo, 1 · comidas caseras para llevar", phone:"618517428", kind:"Comida para llevar"},
+    {name:"Comidas para Llevar Agustín", place:"Vera", addr:"Calle del Mar, 9", phone:"692229132", kind:"Comida para llevar"},
+    {name:"Pizzería Calabria", place:"Vícar", addr:"Pizzería local", phone:"633502526", kind:"Comida para llevar"}
+  ];
+
+  var state = { sent:{}, permission:{}, link:"" };
+
+  /* Todos, sin filtros: solo negocios locales con móvil/WhatsApp,
+     ordenados por ciudad (A-Z) y dentro de cada ciudad por nombre. */
+  BUSINESSES = BUSINESSES.filter(function(b){ return /^[67]/.test(b.phone); });
+  BUSINESSES.sort(function(a,b){
+    return a.place.localeCompare(b.place,"es") || a.name.localeCompare(b.name,"es");
+  });
+
+  function isMobile(p){ return /^[67]/.test(p); }
+  function fmt(p){ return p.replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3"); }
+  function esc(s){ return s.replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  function messageFor(b){
+    var link = state.link.trim() || "[pega aquí el enlace]";
+    var greet = b ? ("Hola, equipo de " + b.name.replace(/\s*\(.*\)\s*/g,"").trim() + ". ") : "Hola. ";
+    var takeaway = b && b.kind === "Comida para llevar";
+    var middle = takeaway
+      ? "Como te enseñé en persona, Mesas Libres Hoy es publicidad para vuestro negocio en la lista de hoy de Almería: publicáis en 30 segundos vuestro estado «para llevar ahora» y vuestro menú del día con precio final, y caduca solo. El cliente busca por momento («para llevar ahora», «menú del día hoy», por barrio), ve vuestra ficha mínima con la hora de actualización y os pide por WhatsApp con el mensaje ya pre-rellenado, solo con su nombre y su teléfono. Paga al recoger, sin comisiones. Cada semana veis vuestro contador de valor: cuántos pulsaron pedir, llamar o «cómo llegar». Y al daros de alta os preparo el kit: cartel con QR para la puerta y la barra, pegatina y enlace para vuestra bio de Instagram y vuestra ficha de Google. Solo negocios locales verificados, sin multinacionales. "
+      : "Como te enseñé en persona, Mesas Libres Hoy no es solo reserva de mesas: es publicidad para vuestro negocio en la lista de hoy de Almería. Nada de «mesa libre todo el día» por defecto: publicáis en 30 segundos un estado que caduca (mesa ahora, hoy mediodía, hoy noche, para llevar ahora) con vuestro menú del día y precio final. El cliente busca por momento y necesidad, ve vuestra ficha mínima con la hora de actualización y os reserva o pide por WhatsApp con el mensaje ya pre-rellenado, solo con su nombre y su teléfono. Cada semana veis vuestro contador de valor: cuántos pulsaron reservar, pedir, llamar o «cómo llegar». Y al daros de alta os preparo el kit: cartel con QR para la puerta y la barra, pegatina y enlace para vuestra bio de Instagram y vuestra ficha de Google. Solo negocios locales verificados, sin multinacionales. ";
+    return greet + "Soy David, de Asesoría Digital Tecnológica, aquí en Almería. Gracias por darme permiso para escribirte por WhatsApp. " + middle +
+      "Es un solo plan: 19 €/mes IVA incluido, sin alta, sin permanencia y sin comisión. No hay mes gratis: es una prueba con compromiso, pagáis el primer mes y os doy vuestro código de activación. Si entráis entre los primeros de vuestra zona, sois fundadores con el precio bloqueado 12 meses. Aquí podéis verlo todo: " + link + " " +
+      "¿Os apetece entrar esta semana? Si no queréis más mensajes, responded BAJA.";
+  }
+
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2600);
+  }
+
+  function copyText(text, okMsg){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); toast(okMsg); }
+      catch(e){ toast("No se pudo copiar. Mantén pulsado el texto para copiarlo."); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }, fallback);
+    } else fallback();
+  }
+
+  var linkInput = document.getElementById("link-input");
+  linkInput.addEventListener("input", function(){
+    state.link = linkInput.value; renderPreview(); render();
+  });
+
+  function renderPreview(){
+    var msg = messageFor(null);
+    var el = document.getElementById("msg-preview");
+    if (state.link.trim()){
+      el.textContent = msg;
+    } else {
+      el.innerHTML = esc(msg).replace("[pega aquí el enlace]", '<span class="missing">[pega aquí el enlace]</span>');
+    }
+  }
+
+  document.getElementById("copy-msg").addEventListener("click", function(){
+    if (!state.link.trim()){ toast("Pega primero tu enlace para que el mensaje lo lleve incluido."); linkInput.focus(); return; }
+    copyText(messageFor(null), "Mensaje copiado. Pégalo en el WhatsApp del negocio.");
+  });
+
+  var bizumBtn = document.getElementById("copy-bizum");
+  if (bizumBtn) bizumBtn.addEventListener("click", function(){
+    copyText("677415102", "Número copiado: 677 415 102. Abre tu banco y haz el Bizum de 19 €.");
+  });
+
+  document.getElementById("download-csv").addEventListener("click", function(){
+    var rows = [["Negocio","Localidad","Dirección","Teléfono","Tipo"]];
+    BUSINESSES.forEach(function(b){
+      rows.push([b.name, b.place, b.addr, fmt(b.phone), (b.kind || "Bar / restaurante") + " · WhatsApp"]);
+    });
+    var csv = rows.map(function(r){
+      return r.map(function(c){ return '"' + String(c).replace(/"/g,'""') + '"'; }).join(";");
+    }).join("\r\n");
+    var blob = new Blob(["\ufeff" + csv], {type:"text/csv;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "negocios-almeria-mesas-libres-hoy.csv";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    toast("Lista descargada en CSV.");
+  });
+
+  /* ----- tarjetas ----- */
+  var cardsEl = document.getElementById("cards");
+  var countEl = document.getElementById("count");
+
+  function render(){
+    var takeaway = BUSINESSES.filter(function(b){ return b.kind === "Comida para llevar"; }).length;
+    var sentCount = Object.keys(state.sent).filter(function(k){ return state.sent[k]; }).length;
+    var permCount = Object.keys(state.permission).filter(function(k){ return state.permission[k]; }).length;
+    countEl.textContent = BUSINESSES.length + " negocios locales para visitar · " + takeaway +
+      " de comida para llevar · ordenados por ciudad, de la A a la Z" +
+      (sentCount ? " · " + sentCount + " visitados" : "") +
+      (permCount ? " · " + permCount + " con permiso de WhatsApp" : "");
+    cardsEl.innerHTML = "";
+    var city = null, grid = null;
+    BUSINESSES.forEach(function(b){
+      if (b.place !== city){
+        city = b.place;
+        var n = BUSINESSES.filter(function(x){ return x.place === city; }).length;
+        var head = document.createElement("h2");
+        head.className = "city-head";
+        head.innerHTML = esc(city) + " <small>" + n + (n === 1 ? " negocio" : " negocios") + "</small>";
+        cardsEl.appendChild(head);
+        grid = document.createElement("div");
+        grid.className = "cards";
+        cardsEl.appendChild(grid);
+      }
+      var kind = b.kind || "Bar / restaurante";
+      var card = document.createElement("article");
+      card.className = "card" + (state.sent[b.phone] ? " sent" : "");
+      card.innerHTML =
+        '<span class="tag' + (kind === "Comida para llevar" ? " takeaway" : "") + '">' + esc(kind) + '</span>' +
+        '<h3>' + esc(b.name) + '</h3>' +
+        '<div class="addr">' + esc(b.place) + " · " + esc(b.addr) + '</div>' +
+        '<div class="phone">' + fmt(b.phone) + '</div>' +
+        '<div class="actions">' +
+          (state.permission[b.phone]
+            ? '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/34' + b.phone +
+              '?text=' + encodeURIComponent(messageFor(b)) + '">WhatsApp (con permiso)</a>'
+            : '<button class="btn btn-disabled" type="button" data-noperm="' + b.phone + '">WhatsApp solo con permiso</button>') +
+          '<a class="btn btn-ghost" href="tel:+34' + b.phone + '">Llamar</a>' +
+          '<button class="btn btn-ghost" type="button" data-copy="' + b.phone + '">Copiar nº</button>' +
+        '</div>' +
+        '<button class="mark" type="button" data-perm="' + b.phone + '">' +
+          (state.permission[b.phone] ? "✓ Me dio permiso para WhatsApp · tocar para quitar" : "Me dio permiso para WhatsApp") +
+        '</button>' +
+        '<button class="mark" type="button" data-mark="' + b.phone + '">' +
+          (state.sent[b.phone] ? "✓ Visitado · tocar para desmarcar" : "Marcar como visitado") +
+        '</button>';
+      grid.appendChild(card);
+    });
+
+    cardsEl.querySelectorAll("[data-copy]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        copyText(fmt(btn.dataset.copy), "Número copiado: " + fmt(btn.dataset.copy));
+      });
+    });
+    cardsEl.querySelectorAll("[data-perm]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var ph = btn.dataset.perm;
+        state.permission[ph] = !state.permission[ph];
+        render();
+      });
+    });
+    cardsEl.querySelectorAll("[data-noperm]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        toast("WhatsApp solo con permiso: visítalo en persona y pídele permiso primero.");
+      });
+    });
+    cardsEl.querySelectorAll("[data-mark]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var ph = btn.dataset.mark;
+        state.sent[ph] = !state.sent[ph];
+        render();
+      });
+    });
+  }
+
+
+  /* ----- demo de estados que caducan ----- */
+  var DEMO = {
+    ahora:   { state:"Mesa ahora · 2 mesas libres para 2–4 personas",
+               expiry:"Caduca al terminar este servicio. Si se llena, tocas «Completo» y desaparece.",
+               chat:"Hola, soy Carmen. Quiero mesa ahora para 3 personas. Mi teléfono es el 6XX XXX XXX. Vengo de Mesas Libres Hoy." },
+    mediodia:{ state:"Hoy mediodía · mesas libres y menú del día",
+               expiry:"Caduca tras el servicio de mediodía. Mañana publicas el menú nuevo en 30 segundos.",
+               chat:"Hola, soy Carmen. Quiero mesa hoy mediodía para 2 personas a las 14:00. Mi teléfono es el 6XX XXX XXX. Vengo de Mesas Libres Hoy." },
+    noche:   { state:"Hoy noche · 2 mesas libres para 2–4 personas",
+               expiry:"Caduca al terminar el servicio de noche. Si se llena, tocas «Completo» y desaparece.",
+               chat:"Hola, soy Carmen. Quiero mesa hoy noche para 3 personas a las 21:00. Mi teléfono es el 6XX XXX XXX. Vengo de Mesas Libres Hoy." },
+    llevar:  { state:"Para llevar ahora · pedidos hasta las 15:00",
+               expiry:"Caduca a tu hora límite de pedidos. El cliente paga al recoger, sin comisiones.",
+               chat:"Hola, soy Carmen. Quiero 2 menús del día para llevar. Los recojo a las 14:00. Mi teléfono es el 6XX XXX XXX. Vengo de Mesas Libres Hoy." },
+    completo:{ state:"Completo · hoy ya no quedan mesas",
+               expiry:"Tu ficha deja de recibir reservas al instante. Mañana publicas de nuevo en 30 segundos.",
+               chat:"El cliente ya no te escribe por mesas: tu estado «Completo» lo evita. Si tienes comida para llevar, puede seguir pidiéndote." }
+  };
+  var demoState = document.getElementById("demo-state");
+  var demoExpiry = document.getElementById("demo-expiry");
+  var demoChat = document.getElementById("demo-chat");
+  document.querySelectorAll("[data-demo]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var d = DEMO[btn.dataset.demo];
+      if (!d) return;
+      demoState.textContent = d.state;
+      demoExpiry.textContent = d.expiry;
+      demoChat.textContent = d.chat;
+      document.querySelectorAll("[data-demo]").forEach(function(b){
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+    });
+  });
+
+  /* ----- vistas ----- */
+  var pitch = document.getElementById("view-pitch");
+  var contacts = document.getElementById("view-contacts");
+  var lastContacts = null;
+  function route(){
+    var showContacts = location.hash === "#contactos";
+    pitch.hidden = showContacts;
+    contacts.hidden = !showContacts;
+    document.title = showContacts
+      ? "Negocios de Almería · Mesas Libres Hoy"
+      : "Mesas Libres Hoy para Negocios";
+    /* Solo subir arriba al cambiar de vista; los enlaces #pago y
+       #como-funciona deben bajar a su sección dentro de la vista. */
+    if (lastContacts !== null && lastContacts !== showContacts) window.scrollTo(0, 0);
+    lastContacts = showContacts;
+  }
+  window.addEventListener("hashchange", route);
+  route();
+  renderPreview();
+  render();
+
+  /* ----- formulario de alta: datos a WhatsApp de David ----- */
+  var altaForm = document.getElementById("alta-form");
+  if (altaForm) altaForm.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var v = function(id){ var el=document.getElementById(id); return el ? el.value.trim() : ""; };
+    var fotoEl = document.getElementById("alta-foto");
+    var foto = fotoEl && fotoEl.files && fotoEl.files[0] ? fotoEl.files[0].name : "";
+    var datos = {
+      nombre:v("alta-nombre"), pueblo:v("alta-pueblo"), direccion:v("alta-direccion"),
+      whatsapp:v("alta-whatsapp"), contacto:v("alta-contacto"), mesas:v("alta-mesas"),
+      oferta:v("alta-oferta"), paraLlevar:v("alta-llevar"), menu:v("alta-menu"), codigo:v("alta-codigo")
+    };
+    var faltan = [];
+    if(!datos.nombre) faltan.push("nombre del negocio");
+    if(!datos.pueblo) faltan.push("pueblo");
+    if(!datos.direccion) faltan.push("dirección completa");
+    if(datos.whatsapp.replace(/\D/g,"").length < 9) faltan.push("WhatsApp válido (9 dígitos)");
+    if(!datos.mesas) faltan.push("mesas libres y horarios");
+    if(!datos.codigo) faltan.push("código de activación");
+    var err = document.getElementById("alta-error");
+    if (faltan.length){
+      err.textContent = "Te falta: " + faltan.join(", ") + ".";
+      err.classList.add("show"); err.scrollIntoView({behavior:"smooth",block:"center"}); return;
+    }
+    err.classList.remove("show");
+    var lineas = [
+      "Hola David, quiero publicar mi negocio en Mesas Libres Hoy.",
+      "Código de activación: " + datos.codigo,
+      "", "Nombre: " + datos.nombre, "Pueblo: " + datos.pueblo,
+      "Dirección: " + datos.direccion, "WhatsApp del negocio: " + datos.whatsapp,
+      "📞 Contacto con clientes: " + datos.contacto,
+      "Mesas libres y horarios: " + datos.mesas,
+      "Oferta: " + (datos.oferta || "—"),
+      "Comida para llevar: " + datos.paraLlevar,
+      "Menú del día o carta: " + (datos.menu || "—"),
+      foto ? "Foto: te la adjunto ahora en este chat (" + foto + ")." : "Foto: no adjunto foto de momento."
+    ];
+    window.open("https://wa.me/34677415102?text=" + encodeURIComponent(lineas.join("\n")), "_blank", "noopener");
+  });
+  /* ----- actualizar ficha: aviso a WhatsApp de David ----- */
+  var actForm = document.getElementById("actualizar-form");
+  if (actForm) actForm.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var v=function(id){var el=document.getElementById(id);return el?el.value.trim():"";};
+    var tipos=[].map.call(document.querySelectorAll(".act-tipo:checked"),function(c){return c.value;});
+    var faltan=[];
+    if(!v("act-codigo")) faltan.push("código de activación");
+    if(!v("act-nombre")) faltan.push("nombre del negocio");
+    if(!tipos.length) faltan.push("qué cambia");
+    if(!v("act-detalles")) faltan.push("datos nuevos");
+    var err=document.getElementById("act-error");
+    if(faltan.length){err.textContent="Te falta: "+faltan.join(", ")+".";err.classList.add("show");err.scrollIntoView({behavior:"smooth",block:"center"});return;}
+    err.classList.remove("show");
+    var lineas=["Hola David, quiero actualizar mi ficha en Mesas Libres Hoy.",
+      "Código de activación: "+v("act-codigo"),"",
+      "Negocio: "+v("act-nombre"),
+      "Día del cambio: "+(v("act-dia")||"hoy"),
+      "Qué cambia: "+tipos.join(", "),
+      "Datos nuevos: "+v("act-detalles")];
+    window.open("https://wa.me/34677415102?text="+encodeURIComponent(lineas.join("\n")),"_blank","noopener");
+  });
+})();
+</script>
+</body>
+</html>
