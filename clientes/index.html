@@ -459,9 +459,7 @@
           <div class="reserva-rapida">
             <p class="reserva-rapida-titulo">¿Cuándo quieres reservar?</p>
             <div class="reserva-rapida-botones" role="group" aria-label="Reservar mesa en Cafetería Tere">
-              <button class="reserva-rapida-btn" type="button" data-reserva-cuando="hoy">Reserva hoy<small>a las 08:00</small></button>
-              <button class="reserva-rapida-btn" type="button" data-reserva-cuando="manana">Reserva mañana<small>a las 08:00</small></button>
-              <button class="reserva-rapida-btn" type="button" data-reserva-cuando="otro">Reserva para otro día<small>Elige el día de la semana</small></button>
+              <button class="reserva-rapida-btn" type="button" data-reserva-cuando="otro">Mesa para reservar<small>Elige el día · pendiente de confirmación por WhatsApp</small></button>
             </div>
           </div>
           <button class="btn-reservar" type="button" aria-expanded="false" aria-controls="semana-tere">Reservar<small>Ver las mesas libres de toda la semana</small></button>
@@ -499,9 +497,7 @@
           <div class="reserva-rapida">
             <p class="reserva-rapida-titulo">¿Cuándo quieres reservar?</p>
             <div class="reserva-rapida-botones" role="group" aria-label="Reservar mesa en Manolo">
-              <button class="reserva-rapida-btn" type="button" data-reserva-cuando="hoy">Reserva hoy<small>a las 06:00</small></button>
-              <button class="reserva-rapida-btn" type="button" data-reserva-cuando="manana">Reserva mañana<small>a las 06:00</small></button>
-              <button class="reserva-rapida-btn" type="button" data-reserva-cuando="otro">Reserva para otro día<small>Elige el día de la semana</small></button>
+              <button class="reserva-rapida-btn" type="button" data-reserva-cuando="otro">Mesa para reservar<small>Elige el día · pendiente de confirmación por WhatsApp</small></button>
             </div>
           </div>
           <button class="btn-reservar" type="button" aria-expanded="false" aria-controls="semana-manolo">Reservar<small>Ver las mesas libres de toda la semana</small></button>
@@ -571,7 +567,7 @@
 
       <ol class="pasos">
         <li><span class="num" aria-hidden="true">1</span>Toca el botón</li>
-        <li><span class="num" aria-hidden="true">2</span>Toca un sitio y elige: «Reserva hoy», «Reserva mañana» o «Reserva para otro día»</li>
+        <li><span class="num" aria-hidden="true">2</span>Toca un sitio y pulsa «Mesa para reservar»; elige el día y espera confirmación por WhatsApp</li>
         <li><span class="num" aria-hidden="true">3</span>Reserva a la hora que acepta el negocio y espera su confirmación por WhatsApp</li>
       </ol>
   </div>
@@ -859,8 +855,8 @@
     }
   });
 
-  /* Horas que acepta cada negocio y botones «Reserva hoy»,
-     «Reserva mañana» y «Reserva para otro día» de su ficha: las
+  /* Horas que acepta cada negocio y botón «Mesa para reservar»,
+     el cliente elige día en su ficha: las
      horas salen de data-horas-reserva y las fechas de hoy/mañana
      son las de verdad en el momento de abrir la página. */
   function botonDiaDe(card, fechaIso){
@@ -1006,8 +1002,8 @@
         }
         titulo.textContent =
           card.getAttribute("data-solo-llevar") === "1"
-            ? "Pedir para otro día: elige el día"
-            : "Reserva para otro día: elige el día";
+            ? "Comida para llevar: elige el día"
+            : "Mesa para reservar: elige el día";
       }
       if (ayuda){
         if (!ayuda.getAttribute("data-original")){
@@ -1234,7 +1230,7 @@
       var botonOtro = document.createElement("button");
       botonOtro.type = "button";
       botonOtro.textContent = soloLlevar
-        ? "Pedir para otro día" : "Reserva para otro día";
+        ? "Comida para llevar" : "Mesa para reservar";
       botonOtro.addEventListener("click", function(){
         aviso.hidden = true;
         reservaParaOtroDia(card);
@@ -1268,7 +1264,7 @@
     var panel = abrePanelSemana(card, true);
     if (panel) panel.scrollIntoView({behavior:"smooth", block:"start"});
   }
-  /* «Reserva hoy» y «Reserva mañana»: solo si ese día hay mesa
+  /* «Mesa para reservar»: el cliente elige día
      publicada y alguna hora que acepta el negocio está a 30
      minutos o más. Si no, aviso claro en la ficha. */
   function reservaHoyOManana(card, cuando){
@@ -1497,7 +1493,7 @@
   document.getElementById("bookForm").addEventListener("submit", function(ev){
     ev.preventDefault();
     if (!negocioElegido){
-      formError.textContent = "Toca primero «Reserva hoy», «Reserva mañana» o «Reserva para otro día» en un sitio.";
+      formError.textContent = "Toca primero «Mesa para reservar» en un sitio.";
       formError.hidden = false;
       seccionMesas.scrollIntoView({behavior:"smooth"});
       return;
@@ -1525,8 +1521,7 @@
               (/^(hoy|mañana),/.test(primeraMesa.dia)
                 ? primeraMesa.dia : "el " + primeraMesa.dia) +
               " a las " + primeraMesa.hora +
-              ". Toca «Volver a los sitios» y elige «Reserva mañana» " +
-              "o «Reserva para otro día»."
+              ". Toca «Volver a los sitios» y pulsa «Mesa para reservar»."
             : " Ahora mismo no queda ninguna hora disponible esta semana en " +
               negocioElegido.nombre + ".");
         formError.hidden = false;
@@ -1555,8 +1550,7 @@
               (/^(hoy|mañana),/.test(primeraPedido.dia)
                 ? primeraPedido.dia : "el " + primeraPedido.dia) +
               " a las " + primeraPedido.hora +
-              ". Toca «Volver a los sitios» y elige «Pedir mañana» " +
-              "o «Pedir para otro día»."
+              ". Toca «Volver a los sitios» y elige otro día."
             : " Ahora mismo no queda ninguna hora disponible esta semana en " +
               negocioElegido.nombre + ".");
         formError.hidden = false;
@@ -1967,7 +1961,7 @@
 /* ---------- Lista compacta: fila pequeña + ficha completa al tocar ----------
    Se ejecuta después del script principal, así que la ficha que se
    despliega es exactamente la de siempre (foto grande, dirección,
-   horas, «Reserva hoy/mañana/para otro día», semana, «Llamar» y, en
+   horas, «Mesa para reservar», semana, «Llamar» y, en
    Pollos D'Lola, solo llamada), con todos sus botones funcionando. */
 (function(){
   "use strict";
